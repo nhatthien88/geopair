@@ -1,0 +1,49 @@
+# Java / Maven build outputs
+/target/
+**/target/
+/out/
+/build/
+*.class
+
+# IntelliJ IDEA (local project settings)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse / other IDE metadata
+.classpath
+.project
+.settings/
+
+# VS Code local workspace settings
+.vscode/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and JVM crash dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# Local secrets (if introduced later)
+.env
+.env.local
+.env.*.local
+
+
