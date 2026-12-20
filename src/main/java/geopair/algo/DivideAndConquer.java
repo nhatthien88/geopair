@@ -1,56 +1,47 @@
-
 package geopair.algo;
 
 import geopair.model.Point;
 import geopair.model.PairResult;
 import geopair.metrics.OperationCounter;
+import geopair.util.ClosestPairInput;
 import geopair.util.Distance;
 
 import java.util.*;
 
-public class DivideAndConquer implements ClosestPairAlgorithm {
-    private OperationCounter counter;
+public final class DivideAndConquer implements ClosestPairAlgorithm {
+
     @Override
     public PairResult solve(Point[] points, OperationCounter counter) {
-        if (points == null || points.length < 2) {
-            throw new IllegalArgumentException("Can it nhat 2 diem");
-        }
-        this.counter = Objects.requireNonNull(counter);
-        // Sap xep theo X va Y mot lan
+
+        ClosestPairInput.validate(points, counter);
         Point[] px = points.clone();
         Point[] py = points.clone();
+        // Sắp xếp theo X và Y
         Arrays.sort(px, (a, b) -> {
             counter.incrementSortComparisons();
-            int cmp = Integer.compare(a.x(), b.x());
-            return cmp != 0 ? cmp : Integer.compare(a.id(), b.id());
+            return Integer.compare(a.x(), b.x());
         });
-
         Arrays.sort(py, (a, b) -> {
             counter.incrementSortComparisons();
-            int cmp = Integer.compare(a.y(), b.y());
-            return cmp != 0 ? cmp : Integer.compare(a.id(), b.id());
+            return Integer.compare(a.y(), b.y());
         });
-
-        return closest(px, py);
+        return closest(px, py, counter);
     }
-
-    private PairResult closest(Point[] px, Point[] py) {
+    private PairResult closest(
+            Point[] px, Point[] py, OperationCounter counter
+    ) {
         int n = px.length;
-
-        // 1. Truong hop co ban: vet can
+        // 1. Trường hợp cơ sở
         if (n <= 3) {
             PairResult best = null;
-
-            for (int i = 0; i < n; i++) {
+            for (int i = 0; i < n - 1; i++) {
                 for (int j = i + 1; j < n; j++) {
-                    best = better(best, px[i], px[j]);
+                    best = better(best, px[i], px[j], counter);
                 }
             }
-
             return best;
         }
-
-        // 2. Chia tap diem thanh hai nua
+        // 2. Chia đôi theo X
         int mid = n / 2;
         long midX = px[mid].x();
         Point[] leftX = Arrays.copyOfRange(px, 0, mid);
@@ -59,68 +50,52 @@ public class DivideAndConquer implements ClosestPairAlgorithm {
         for (Point p : leftX) {
             leftIds.add(p.id());
         }
-
-        List<Point> leftY = new ArrayList<>();
-        List<Point> rightY = new ArrayList<>();
-
-        // Giu nguyen thu tu sap xep theo Y
+        // Chia theo Y, giữ nguyên thứ tự
+        Point[] leftY = new Point[mid];
+        Point[] rightY = new Point[n - mid];
+        int l = 0, r = 0;
         for (Point p : py) {
             if (leftIds.contains(p.id())) {
-                leftY.add(p);
+                leftY[l++] = p;
             } else {
-                rightY.add(p);
+                rightY[r++] = p;
             }
         }
-
-        // 3. De quy tim cap gan nhat moi nua
-        PairResult left = closest(
-                leftX, leftY.toArray(new Point[0])
-        );
-
-        PairResult right = closest(
-                rightX, rightY.toArray(new Point[0])
-        );
-
+        // 3. Đệ quy hai nửa
+        PairResult left = closest(leftX, leftY, counter);
+        PairResult right = closest(rightX, rightY, counter);
         PairResult best = left.squaredDistance() <= right.squaredDistance()
                 ? left : right;
-
-        // 4. Tao dai diem gan duong chia
+        // 4. Tạo Strip
         List<Point> strip = new ArrayList<>();
-
         for (Point p : py) {
-            long dx = (long) p.x() - midX;
-
+            long dx = p.x() - midX;
             if (dx * dx < best.squaredDistance()) {
                 strip.add(p);
             }
         }
-
-        // 5. Moi diem so sanh toi da 7 diem tiep theo
+        // 5. Kiểm tra tối đa 7 điểm tiếp theo
         for (int i = 0; i < strip.size(); i++) {
-            for (int j = i + 1;
-                 j < strip.size() && j <= i + 7;
-                 j++) {
-                Point a = strip.get(i);
+            Point a = strip.get(i);
+            for (int j = i + 1; j < strip.size() && j <= i + 7; j++) {
                 Point b = strip.get(j);
                 long dy = (long) b.y() - a.y();
                 if (dy * dy >= best.squaredDistance()) {
                     break;
                 }
-                best = better(best, a, b);
+                best = better(best, a, b, counter);
             }
         }
         return best;
     }
-    // So sanh va cap nhat cap diem gan nhat
-    private PairResult better(PairResult best, Point a, Point b) {
+      private PairResult better(
+            PairResult best, Point a, Point b,
+            OperationCounter counter
+    ) {
+        long distance = Distance.squared(a, b);
         counter.incrementDistanceEvaluations();
-
-        long d = Distance.squared(a, b);
-
-        if (best == null || d < best.squaredDistance()) {
-            return new PairResult(a, b, d);
-        }
-
-        return best;
+        return best == null || distance < best.squaredDistance()
+                ? new PairResult(a, b, distance)
+                : best;
     }
 }

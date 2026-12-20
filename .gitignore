@@ -46,4 +46,12 @@ replay_pid*
 .env.local
 .env.*.local
 
+# Document
+report_preview.pdf
+~$*
+PROJECT OVERVIEW.docx
 
+# Large generated datasets (recreate with geopair.bench.DataGenerator)
+tests/**/*_n100000_*.txt
+tests/**/*_n500000_*.txt
+tests/**/*_n1000000_*.txt

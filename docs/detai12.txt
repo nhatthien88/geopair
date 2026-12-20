@@ -1,0 +1,71 @@
+Đây là toàn bộ text từ ba ảnh:
+
+---
+
+**Đề 12. Cặp điểm gần nhất ★★**
+
+Cho n điểm trên mặt phẳng. Tìm hai điểm có khoảng cách Euclid nhỏ nhất.
+
+- Giải thuật tối thiểu: vét cạn O(n²), chia để trị O(n log² n) (sắp xếp lại ở mỗi bước) và O(n log n) (sắp xếp trước theo y).
+- Chứng minh vì sao chỉ cần xét tối đa 7 điểm lân cận trong dải giữa.
+- Tùy chọn: giải thuật ngẫu nhiên dùng lưới băm, kỳ vọng O(n).
+
+**Bài luyện tập:** CSES – Minimum Euclidean Distance · SPOJ CLOPPAIR – Closest Point Pair
+
+---
+
+**Sản phẩm nộp**
+
+Mỗi nhóm nộp một tệp nén gồm báo cáo, mã nguồn, bộ test, đồ thị độ phức tạp, số liệu và slide; hạn nộp và hình thức nộp do giảng viên thông báo trên lớp.
+
+| Sản phẩm | Nội dung | Định dạng |
+|---|---|---|
+| Báo cáo | 15–25 trang theo cấu trúc bên dưới | PDF |
+| Mã nguồn | Các giải thuật, bộ kiểm thử tính đúng, script đo đạc, tập tin README hướng dẫn chạy | Thư mục mã nguồn hoặc liên kết Git |
+| **Bộ test (bắt buộc)** | Bộ dữ liệu test đã sinh sẵn theo từng kích thước, kèm script sinh dữ liệu có seed cố định để tái tạo được | Thư mục tests/, mỗi tệp ghi rõ kích thước và loại dữ liệu |
+| **Đồ thị độ phức tạp (bắt buộc)** | Đồ thị biểu thị độ tăng độ phức tạp (thời gian và số phép toán) theo kích thước bộ test, cho từng giải thuật và đồ thị so sánh chung | PNG hoặc PDF, kèm script vẽ |
+| Số liệu | Số liệu thô của mọi lần chạy | CSV |
+| Slide | Trình bày 10–15 phút | PDF hoặc PPTX |
+
+Bài nộp **thiếu bộ test hoặc thiếu đồ thị** được xem là chưa hoàn thành và không được chấm phần Thực nghiệm.
+
+**Yêu cầu đối với bộ test**
+
+- Ít nhất 8 mức kích thước đầu vào, tăng dần đủ rộng để thấy rõ xu hướng (ví dụ n = 10², 5·10², 10³, …, 10⁶ với giải thuật đa thức; n = 5, 6, …, 20 với giải thuật hàm mũ).
+- Mỗi mức có ít nhất 5 bộ dữ liệu; có cả dữ liệu ngẫu nhiên và dữ liệu ứng với trường hợp tốt nhất, xấu nhất (nếu bài toán có).
+- Kèm một bộ test nhỏ có đáp án đã biết để kiểm tra tính đúng.
+- Định dạng tệp và cách đọc được mô tả trong README.
+
+**Yêu cầu đối với đồ thị**
+
+- Trục hoành là kích thước bộ test, trục tung là thời gian thực thi (ms) hoặc số phép toán cơ bản; ghi rõ tên trục và đơn vị.
+- Mỗi giải thuật một đồ thị riêng, có **vẽ chồng đường lý thuyết** (đã nhân hằng số phù hợp) lên điểm thực nghiệm; thêm một đồ thị so sánh tất cả giải thuật của đề.
+- Dùng thang log khi các giải thuật chênh lệch nhiều bậc hoặc có độ phức tạp hàm mũ.
+- Đồ thị phải được tạo bằng script từ tệp số liệu thô, để giảng viên có thể chạy lại.
+
+**Cấu trúc báo cáo**
+
+1. Phát biểu bài toán và ứng dụng thực tế.
+2. Cơ sở lý thuyết của các chiến lược thiết kế được sử dụng.
+3. Thiết kế giải thuật: ý tưởng, mã giả, ví dụ chạy tay, chứng minh tính đúng.
+4. Phân tích độ phức tạp từng giải thuật và bảng tổng hợp so sánh.
+5. Hiện thực: môi trường, cấu trúc mã nguồn, cách kiểm thử tính đúng.
+6. Thực nghiệm: thiết kế bộ test, đồ thị, biện luận kết quả.
+7. Kết luận: giải thuật nào phù hợp cho tình huống nào, hạn chế và hướng mở rộng.
+8. Tài liệu tham khảo; bảng phân công công việc từng thành viên.
+
+**Tiêu chí chấm điểm**
+
+Điểm tiểu luận tính trên thang 10, trong đó vấn đáp chiếm 3 điểm và được chấm **cá nhân**.
+
+| Tiêu chí | Mức đạt tối đa |
+|---|---|
+| Thiết kế giải thuật | Đủ số giải thuật, đúng chiến lược, mã giả rõ, có chứng minh tính đúng |
+| Phân tích độ phức tạp | Lập và giải đúng hệ thức/tổng; phân tích đủ các trường hợp |
+| Hiện thực và kiểm thử | Mã chạy đúng, có bộ kiểm thử, README đầy đủ |
+| Thực nghiệm và biện luận | Bộ test đủ mức kích thước và tái tạo được; đồ thị độ phức tạp theo kích thước bộ test có đường lý thuyết; biện luận thuyết phục |
+| Vấn đáp | Giải thích được mã, phân tích và kết quả; trả lời câu hỏi mở rộng |
+
+Đề ★★★ được cộng tối đa 0,5 điểm nếu hoàn thành đầy đủ; tổng điểm không vượt quá 10. Nhóm không trả lời được câu hỏi về chính mã nguồn của mình sẽ bị trừ điểm phần Hiện thực.
+
+**Vấn đáp:** mỗi nhóm trình bày 10–15 phút, sau đó giảng viên hỏi từng thành viên. Câu hỏi có thể yêu cầu chạy tay giải thuật trên dữ liệu mới, sửa mã trực tiếp, hoặc giải thích một điểm bất thường trên đồ thị.
