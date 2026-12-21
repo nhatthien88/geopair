@@ -12,15 +12,18 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class DivideAndConquerClosestPairTest {
 
-    private final ClosestPairAlgorithm algorithm = new DivideAndConquerClosestPair();
+    private final DivideAndConquerClosestPair algorithm = new DivideAndConquerClosestPair();
 
     @Test
     void shouldHandleExactlyTwoPoints() {
+        // 1. Chuẩn bị hai điểm lệch nhau 3 đơn vị theo x và 4 đơn vị theo y.
         Point[] points = {new Point(1, 2, 3), new Point(2, 5, 7)};
         OperationCounter counter = new OperationCounter();
 
+        // 2. Chạy thuật toán.
         PairResult result = algorithm.solve(points, counter);
 
+        // 3. So sánh đáp án tính tay (3 * 3 + 4 * 4 = 25) với kết quả chương trình.
         assertEquals(25L, result.squaredDistance());
         assertEquals(1L, counter.getDistanceEvaluations());
         assertEquals(1L, counter.getSortComparisons());
@@ -73,6 +76,7 @@ class DivideAndConquerClosestPairTest {
 
         PairResult result = algorithm.solve(points, counter);
 
+        // Mảng bắt đầu từ 0 nên P4 ở vị trí 3, P5 ở vị trí 4.
         assertEquals(points[3], result.first());
         assertEquals(points[4], result.second());
         assertEquals(2L, result.squaredDistance());
@@ -99,21 +103,27 @@ class DivideAndConquerClosestPairTest {
 
     @Test
     void shouldMatchBruteForceOnGeneratedData() {
-        ClosestPairAlgorithm bruteForce = new BruteForceClosestPair();
+        // Cùng một bộ điểm, hai thuật toán phải cho cùng khoảng cách nhỏ nhất.
+        int[] sizes = {4, 5, 9, 32, 101};
         for (DataType type : DataType.values()) {
-            for (int n : new int[]{4, 5, 9, 32, 101}) {
+            for (int n : sizes) {
                 for (int seed = 1; seed <= 5; seed++) {
-                    Point[] points = DataGenerator.generate(type, n, seed);
-                    PairResult expected = bruteForce.solve(points, new OperationCounter());
-                    PairResult actual = algorithm.solve(points, new OperationCounter());
-
-                    assertEquals(expected.squaredDistance(), actual.squaredDistance(),
-                            type + ", n=" + n + ", seed=" + seed);
-                    assertEquals(actual.squaredDistance(),
-                            Distance.squared(actual.first(), actual.second()));
+                    compareWithBruteForce(type, n, seed);
                 }
             }
         }
+    }
+
+    private void compareWithBruteForce(DataType type, int n, int seed) {
+        Point[] points = DataGenerator.generate(type, n, seed);
+        BruteForceClosestPair bruteForce = new BruteForceClosestPair();
+        PairResult expected = bruteForce.solve(points, new OperationCounter());
+        PairResult actual = algorithm.solve(points, new OperationCounter());
+
+        String testCase = type + ", n=" + n + ", seed=" + seed;
+        assertEquals(expected.squaredDistance(), actual.squaredDistance(), testCase);
+        long d2 = Distance.squared(actual.first(), actual.second());
+        assertEquals(actual.squaredDistance(), d2, testCase);
     }
 
     @Test
@@ -130,6 +140,7 @@ class DivideAndConquerClosestPairTest {
 
     @Test
     void shouldRejectNullArray() {
+        // assertThrows kiểm tra xem hàm solve có báo đúng lỗi hay không.
         assertThrows(NullPointerException.class,
                 () -> algorithm.solve(null, new OperationCounter()));
     }
