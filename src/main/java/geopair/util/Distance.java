@@ -1,7 +1,5 @@
 package geopair.util;
-
 import geopair.model.Point;
-
 import java.util.Objects;
 
 public final class Distance {
@@ -9,7 +7,6 @@ public final class Distance {
     private Distance() {
 
     }
-
     public static long squared(Point a, Point b) {
         Objects.requireNonNull(a, "First point must not be null");
         Objects.requireNonNull(b, "Second point must not be null");
