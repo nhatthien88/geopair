@@ -16,19 +16,20 @@ class DivideAndConquerClosestPairTest {
 
     @Test
     void shouldHandleExactlyTwoPoints() {
-        // 1. Chuẩn bị hai điểm lệch nhau 3 đơn vị theo x và 4 đơn vị theo y.
+        // chi co 2 diem, ket qua la khoang cach giua 2 diem do
         Point[] points = {new Point(1, 2, 3), new Point(2, 5, 7)};
         OperationCounter counter = new OperationCounter();
 
-        // 2. Chạy thuật toán.
+        
         PairResult result = algorithm.solve(points, counter);
 
-        // 3. So sánh đáp án tính tay (3 * 3 + 4 * 4 = 25) với kết quả chương trình.
+        
         assertEquals(25L, result.squaredDistance());
         assertEquals(1L, counter.getDistanceEvaluations());
         assertEquals(1L, counter.getSortComparisons());
     }
 
+        //	Hai diem trung toa do
     @Test
     void shouldHandleTwoDistinctPointsWithIdenticalCoordinates() {
         Point[] points = {new Point(2, 5, 10), new Point(1, 5, 10)};
@@ -38,7 +39,7 @@ class DivideAndConquerClosestPairTest {
         assertEquals(0L, result.squaredDistance());
         assertNotEquals(result.first().id(), result.second().id());
     }
-
+        // toa do am 
     @Test
     void shouldCheckAllThreePairsWithNegativeCoordinates() {
         Point[] points = {
@@ -51,7 +52,7 @@ class DivideAndConquerClosestPairTest {
         assertEquals(25L, result.squaredDistance());
         assertEquals(3L, counter.getDistanceEvaluations());
     }
-
+        // 	Tọa độ lớn ±10^9
     @Test
     void shouldUseLongForLargeCoordinates() {
         Point[] points = {
@@ -63,7 +64,7 @@ class DivideAndConquerClosestPairTest {
 
         assertEquals(8_000_000_000_000_000_000L, result.squaredDistance());
     }
-
+        // 	8 điểm trong báo cáo
     @Test
     void shouldFindClosestPairAcrossTheSplitInReportExample() {
         Point[] points = {
@@ -84,7 +85,7 @@ class DivideAndConquerClosestPairTest {
         assertEquals(12L, counter.getDistanceEvaluations());
         assertTrue(counter.getSortComparisons() > points.length - 1);
     }
-
+        // Hai diem trung nhau nam o hai nua
     @Test
     void shouldFindDuplicateAcrossTheSplitAndPreserveInputOrder() {
         Point[] points = {
@@ -100,7 +101,7 @@ class DivideAndConquerClosestPairTest {
         assertEquals(3, result.second().id());
         assertArrayEquals(original, points);
     }
-
+        // so sanh voi thuat toan vet can 
     @Test
     void shouldMatchBruteForceOnGeneratedData() {
         // Cùng một bộ điểm, hai thuật toán phải cho cùng khoảng cách nhỏ nhất.
@@ -125,7 +126,7 @@ class DivideAndConquerClosestPairTest {
         long d2 = Distance.squared(actual.first(), actual.second());
         assertEquals(actual.squaredDistance(), d2, testCase);
     }
-
+       // bộ đếm được sử dụng lại 
     @Test
     void shouldAccumulateCountsWhenCounterIsReused() {
         Point[] points = {new Point(1, 3, 0), new Point(2, 1, 0)};
@@ -137,33 +138,33 @@ class DivideAndConquerClosestPairTest {
         assertEquals(2L, counter.getDistanceEvaluations());
         assertEquals(2L, counter.getSortComparisons());
     }
-
+         // mang point = null
     @Test
     void shouldRejectNullArray() {
         // assertThrows kiểm tra xem hàm solve có báo đúng lỗi hay không.
         assertThrows(NullPointerException.class,
                 () -> algorithm.solve(null, new OperationCounter()));
     }
-
+        // 	Counter bằng null
     @Test
     void shouldRejectNullCounter() {
         Point[] points = {new Point(1, 0, 0), new Point(2, 1, 1)};
         assertThrows(NullPointerException.class, () -> algorithm.solve(points, null));
     }
-
+        // mot phan tu trong mang bang null 
     @Test
     void shouldRejectNullPoint() {
         Point[] points = {new Point(1, 0, 0), null};
         assertThrows(NullPointerException.class,
                 () -> algorithm.solve(points, new OperationCounter()));
     }
-
+        // mang rong 
     @Test
     void shouldRejectEmptyArray() {
         assertThrows(IllegalArgumentException.class,
                 () -> algorithm.solve(new Point[0], new OperationCounter()));
     }
-
+        // mang chi co 1 diem 
     @Test
     void shouldRejectSinglePoint() {
         Point[] points = {new Point(1, 0, 0)};
