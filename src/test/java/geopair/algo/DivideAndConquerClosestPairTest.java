@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class DivideAndConquerClosestPairTest {
 
-    private final DivideAndConquerClosestPair algorithm = new DivideAndConquerClosestPair();
+    private final ClosestPairAlgorithm algorithm = new DivideAndConquerClosestPair();
 
     @Test
     void shouldHandleExactlyTwoPoints() {
@@ -107,7 +107,7 @@ class DivideAndConquerClosestPairTest {
         int[] sizes = {4, 5, 9, 32, 101};
         for (DataType type : DataType.values()) {
             for (int n : sizes) {
-                for (int seed = 1; seed <= 5; seed++) {
+                for (int seed : DataGenerator.SEEDS) {
                     compareWithBruteForce(type, n, seed);
                 }
             }
@@ -116,11 +116,11 @@ class DivideAndConquerClosestPairTest {
 
     private void compareWithBruteForce(DataType type, int n, int seed) {
         Point[] points = DataGenerator.generate(type, n, seed);
-        BruteForceClosestPair bruteForce = new BruteForceClosestPair();
+        ClosestPairAlgorithm bruteForce = new BruteForceClosestPair();
         PairResult expected = bruteForce.solve(points, new OperationCounter());
         PairResult actual = algorithm.solve(points, new OperationCounter());
 
-        String testCase = type + ", n=" + n + ", seed=" + seed;
+        String testCase = "Dữ liệu " + type.label() + ", " + n + " điểm, mã khởi tạo " + seed;
         assertEquals(expected.squaredDistance(), actual.squaredDistance(), testCase);
         long d2 = Distance.squared(actual.first(), actual.second());
         assertEquals(actual.squaredDistance(), d2, testCase);

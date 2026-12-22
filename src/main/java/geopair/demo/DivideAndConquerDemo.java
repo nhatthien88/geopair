@@ -1,11 +1,15 @@
 package geopair.demo;
 
+import geopair.algo.ClosestPairAlgorithm;
 import geopair.algo.DivideAndConquerClosestPair;
 import geopair.metrics.OperationCounter;
 import geopair.model.PairResult;
 import geopair.model.Point;
 
-public class DivideAndConquerDemo {
+public final class DivideAndConquerDemo {
+
+    private DivideAndConquerDemo() {
+    }
 
     public static void main(String[] args) {
         // Mỗi điểm được tạo theo thứ tự Point(id, x, y).
@@ -22,19 +26,20 @@ public class DivideAndConquerDemo {
 
         System.out.println("CẶP ĐIỂM GẦN NHẤT - CHIA ĐỂ TRỊ O(n log² n)");
         System.out.println("Các điểm đầu vào:");
-        for (Point p : points) {
-            System.out.println("P" + p.id() + " = (" + p.x() + ", " + p.y() + ")");
+        for (Point point : points) {
+            System.out.printf(
+                    "P%d = (%d, %d)%n", point.id(), point.x(), point.y()
+            );
         }
 
         // Gọi solve để tìm cặp gần nhất. Bộ đếm ghi lại số phép toán.
-        DivideAndConquerClosestPair algorithm = new DivideAndConquerClosestPair();
+        ClosestPairAlgorithm algorithm = new DivideAndConquerClosestPair();
         OperationCounter counter = new OperationCounter();
         PairResult result = algorithm.solve(points, counter);
 
         Point a = result.first();
         Point b = result.second();
-        System.out.println();
-        System.out.println("Cặp gần nhất: P" + a.id() + " và P" + b.id());
+        System.out.printf("%nCặp gần nhất: P%d và P%d%n", a.id(), b.id());
         System.out.println("Bình phương khoảng cách d²: " + result.squaredDistance());
         System.out.println("Số lần tính khoảng cách: " + counter.getDistanceEvaluations());
         System.out.println("Số lần so sánh khi sắp xếp: " + counter.getSortComparisons());
