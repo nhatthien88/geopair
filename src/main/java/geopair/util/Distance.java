@@ -14,6 +14,6 @@ public final class Distance {
         long dx = (long) a.x() - b.x();
         long dy = (long) a.y() - b.y();
 
-        return dx * dx + dy * dy;
+        return Math.addExact(Math.multiplyExact(dx, dx), Math.multiplyExact(dy, dy));
     }
 }
