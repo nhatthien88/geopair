@@ -85,3 +85,16 @@ git switch dev/ten-cua-ban
 git pull --ff-only
 ```
 
+
+## Đo thời gian và số phép toán
+
+Chạy từ thư mục gốc với JDK 21. Ví dụ đo đến 1.000 điểm, giới hạn vét cạn ở 500 điểm và đo 3 lần cho mỗi trường hợp.
+
+```powershell
+.\mvnw.cmd compile
+java -cp target/classes geopair.bench.BenchmarkRunner tests results/sample.csv 1000 500 3
+```
+
+Năm tham số theo thứ tự là thư mục dữ liệu, file CSV mới, kích thước tối đa, giới hạn vét cạn và số lần đo. Mặc định lần lượt là `tests`, `results/benchmark.csv`, 1000000, 5000 và 3. Chọn tên CSV khác nếu file đã tồn tại.
+
+Mỗi file đầu vào có số điểm ở dòng đầu, tiếp theo là từng cặp tọa độ nguyên x y cách nhau bằng dấu cách. Runner đọc các file theo quy ước của DataGenerator, chạy làm nóng một lần cho mỗi thuật toán trên mỗi file rồi chỉ đo thời gian gọi solve (ms). Mỗi dòng CSV ghi một lần đo, gồm cả số lần tính khoảng cách, số so sánh khi sắp xếp và bình phương khoảng cách nhỏ nhất. Runner dừng nếu các kết quả khoảng cách khác nhau.

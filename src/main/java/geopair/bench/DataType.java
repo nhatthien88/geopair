@@ -40,7 +40,7 @@ public enum DataType {
         @Override
         Point[] generate(int n, Random random) {
             if ((long) (n - 1) * HORIZONTAL_STEP > MAX_COORDINATE) {
-                throw new IllegalArgumentException("n is too large for horizontal data: " + n);
+                throw new IllegalArgumentException("n quá lớn cho dữ liệu ngang: " + n);
             }
 
             int[] xs = new int[n];

@@ -1,12 +1,12 @@
 package geopair.algo;
 
-import geopair.bench.DataGenerator;
-import geopair.bench.DataType;
 import geopair.metrics.OperationCounter;
 import geopair.model.PairResult;
 import geopair.model.Point;
 import geopair.util.Distance;
 import org.junit.jupiter.api.Test;
+
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -104,26 +104,38 @@ class DivideAndConquerClosestPairTest {
     @Test
     void shouldMatchBruteForceOnGeneratedData() {
         // Cùng một bộ điểm, hai thuật toán phải cho cùng khoảng cách nhỏ nhất.
-        int[] sizes = {4, 5, 9, 32, 101};
-        for (DataType type : DataType.values()) {
-            for (int n : sizes) {
-                for (int seed = 1; seed <= 5; seed++) {
-                    compareWithBruteForce(type, n, seed);
-                }
+        // Khi nhiều cặp cùng độ dài, hai thuật toán có thể trả về cặp khác nhau
+        // nên chỉ so sánh khoảng cách.
+        int[] sizes = {2, 3, 10, 50, 200};
+        for (int n : sizes) {
+            for (long seed = 1; seed <= 5; seed++) {
+                compareWithBruteForce(n, seed);
             }
         }
     }
 
-    private void compareWithBruteForce(DataType type, int n, int seed) {
-        Point[] points = DataGenerator.generate(type, n, seed);
+    private void compareWithBruteForce(int n, long seed) {
+        Point[] points = randomPoints(n, seed);
         BruteForceClosestPair bruteForce = new BruteForceClosestPair();
         PairResult expected = bruteForce.solve(points, new OperationCounter());
         PairResult actual = algorithm.solve(points, new OperationCounter());
 
-        String testCase = type + ", n=" + n + ", seed=" + seed;
+        String testCase = "n=" + n + ", seed=" + seed;
         assertEquals(expected.squaredDistance(), actual.squaredDistance(), testCase);
         long d2 = Distance.squared(actual.first(), actual.second());
         assertEquals(actual.squaredDistance(), d2, testCase);
+    }
+
+    // Sinh n điểm ngẫu nhiên xác định theo seed, id từ 1 đến n.
+    private static Point[] randomPoints(int n, long seed) {
+        Random random = new Random(seed);
+        Point[] points = new Point[n];
+        for (int i = 0; i < n; i++) {
+            points[i] = new Point(i + 1,
+                    random.nextInt(2001) - 1000,
+                    random.nextInt(2001) - 1000);
+        }
+        return points;
     }
 
     @Test

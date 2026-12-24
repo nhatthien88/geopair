@@ -8,7 +8,7 @@ import geopair.util.Distance;
 
 import java.util.*;
 
-public final class DivideAndConquer implements ClosestPairAlgorithm {
+public final class ImprovedDivideAndConquerClosestPair implements ClosestPairAlgorithm {
 
     @Override
     public PairResult solve(Point[] points, OperationCounter counter) {
@@ -66,6 +66,10 @@ public final class DivideAndConquer implements ClosestPairAlgorithm {
         PairResult right = closest(rightX, rightY, counter);
         PairResult best = left.squaredDistance() <= right.squaredDistance()
                 ? left : right;
+        // Hai điểm trùng tọa độ là cận dưới, không thể tìm được cặp nào gần hơn.
+        if (best.squaredDistance() == 0) {
+            return best;
+        }
         // 4. Tạo Strip
         List<Point> strip = new ArrayList<>();
         for (Point p : py) {

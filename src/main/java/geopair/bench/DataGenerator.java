@@ -19,9 +19,9 @@ public final class DataGenerator {
     }
 
     public static Point[] generate(DataType type, int n, int seed) {
-        Objects.requireNonNull(type, "Type must not be null");
+        Objects.requireNonNull(type, "Kiểu dữ liệu không được null");
         if (n < 2) {
-            throw new IllegalArgumentException("At least two points are required");
+            throw new IllegalArgumentException("Cần ít nhất hai điểm");
         }
         return type.generate(n, new Random(Objects.hash(type.label(), n, seed)));
     }

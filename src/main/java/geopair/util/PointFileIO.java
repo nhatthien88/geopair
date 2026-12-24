@@ -15,12 +15,12 @@ public final class PointFileIO {
     }
 
     public static Point[] read(Path file) throws IOException {
-        Objects.requireNonNull(file, "File must not be null");
+        Objects.requireNonNull(file, "File không được null");
 
         try (BufferedReader reader = Files.newBufferedReader(file)) {
             String header = reader.readLine();
             if (header == null) {
-                throw new IOException("Empty file: " + file);
+                throw new IOException("File rỗng: " + file);
             }
 
             int n = Integer.parseInt(header.trim());
@@ -30,7 +30,7 @@ public final class PointFileIO {
                 String line = reader.readLine();
                 if (line == null) {
                     throw new IOException(
-                            "Expected " + n + " points but found " + i + " in " + file
+                            "Kỳ vọng " + n + " điểm nhưng chỉ đọc được " + i + " điểm trong " + file
                     );
                 }
                 String[] parts = line.trim().split("\s+");
@@ -43,8 +43,8 @@ public final class PointFileIO {
     }
 
     public static void write(Path file, Point[] points) throws IOException {
-        Objects.requireNonNull(file, "File must not be null");
-        Objects.requireNonNull(points, "Points must not be null");
+        Objects.requireNonNull(file, "File không được null");
+        Objects.requireNonNull(points, "Mảng điểm không được null");
 
         Path parent = file.toAbsolutePath().getParent();
         if (parent != null) {

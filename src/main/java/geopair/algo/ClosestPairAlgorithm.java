@@ -6,5 +6,4 @@ import geopair.model.Point;
 
 public interface ClosestPairAlgorithm {
     PairResult solve(Point[] points, OperationCounter counter);
-    
 }

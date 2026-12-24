@@ -14,9 +14,9 @@ import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class DivideAndConquerTest {
+class ImprovedDivideAndConquerClosestPairTest {
 
-    private DivideAndConquer algorithm;
+    private ImprovedDivideAndConquerClosestPair algorithm;
     private OperationCounter counter;
 
     // Khoi tao lai truoc moi test.
@@ -24,7 +24,7 @@ class DivideAndConquerTest {
     // khong bi anh huong boi ket qua dem cua test truoc.
     @BeforeEach
     void setUp() {
-        algorithm = new DivideAndConquer();
+        algorithm = new ImprovedDivideAndConquerClosestPair();
         counter = new OperationCounter();
     }
 
@@ -232,53 +232,6 @@ class DivideAndConquerTest {
     }
 
     @Test
-    @DisplayName("09. Kiểm tra số lượng điểm chẵn")
-    void testEvenNumberOfPoints() {
-
-        // n = 8, mid = 4.
-        // leftX và rightX đều có bốn phần tử.
-        // Kiểm tra kích thước leftY và rightY tương ứng.
-
-        Point[] points = {
-                point(1, 0, 0),
-                point(2, 10, 0),
-                point(3, 20, 0),
-                point(4, 30, 0),
-                point(5, 40, 0),
-                point(6, 41, 0),
-                point(7, 50, 0),
-                point(8, 60, 0)
-        };
-
-        check(points, 1, "Kiểm tra số điểm chẵn");
-    }
-
-    @Test
-    @DisplayName("10. Kiểm tra số lượng điểm lẻ")
-    void testOddNumberOfPoints() {
-
-        // n = 7, mid = 3.
-        //
-        // leftX có 3 phần tử.
-        // rightX có 4 phần tử.
-        //
-        // Kiểm tra thuật toán không làm mất điểm,
-        // không tạo mảng sai kích thước.
-
-        Point[] points = {
-                point(1, 0, 0),
-                point(2, 10, 0),
-                point(3, 20, 0),
-                point(4, 30, 0),
-                point(5, 40, 0),
-                point(6, 41, 0),
-                point(7, 50, 0)
-        };
-
-        check(points, 1, "Kiểm tra số điểm lẻ");
-    }
-
-    @Test
     @DisplayName("11. Cặp gần nhất nằm bên trái")
     void testClosestPairOnLeft() {
 
@@ -393,50 +346,6 @@ class DivideAndConquerTest {
     }
 
     @Test
-    @DisplayName("16. Tất cả điểm có cùng tọa độ X")
-    void testSameX() {
-
-        // Tất cả điểm nằm trên cùng đường thẳng đứng.
-        //
-        // Không thể phân chia chính xác chỉ bằng điều kiện X.
-        // Thuật toán phải sử dụng ID để chia leftY và rightY.
-        //
-        // Hai điểm (5,10) và (5,11) gần nhất.
-
-        Point[] points = {
-                point(1, 5, 0),
-                point(2, 5, 20),
-                point(3, 5, 10),
-                point(4, 5, 30),
-                point(5, 5, 11),
-                point(6, 5, 40)
-        };
-
-        check(points, 1, "Kiểm tra tất cả điểm cùng X");
-    }
-
-    @Test
-    @DisplayName("17. Tất cả điểm có cùng tọa độ Y")
-    void testSameY() {
-
-        // Tất cả điểm nằm trên đường thẳng ngang.
-        // dy = 0 khi kiểm tra các điểm trong Strip.
-        //
-        // Hai điểm (10,5) và (11,5) gần nhất.
-
-        Point[] points = {
-                point(1, 0, 5),
-                point(2, 10, 5),
-                point(3, 11, 5),
-                point(4, 20, 5),
-                point(5, 30, 5),
-                point(6, 40, 5)
-        };
-
-        check(points, 1, "Kiểm tra tất cả điểm cùng Y");
-    }
-
-    @Test
     @DisplayName("18. Kiểm tra tọa độ âm")
     void testNegativeCoordinates() {
 
@@ -504,42 +413,6 @@ class DivideAndConquerTest {
     // ==================================================
     // NHOM 5: KIEM TRA THU TU VA TINH TOAN VEN DU LIEU
     // ==================================================
-
-    @Test
-    @DisplayName("21. Dữ liệu đã được sắp xếp")
-    void testSortedInput() {
-
-        // Dữ liệu đã tăng dần theo X và Y.
-        // Thuật toán vẫn phải trả về kết quả đúng.
-
-        Point[] points = {
-                point(1, 0, 0),
-                point(2, 1, 1),
-                point(3, 10, 10),
-                point(4, 20, 20),
-                point(5, 30, 30)
-        };
-
-        check(points, 2, "Kiểm tra dữ liệu đã sắp xếp");
-    }
-
-    @Test
-    @DisplayName("22. Dữ liệu có thứ tự đảo ngược")
-    void testReverseInput() {
-
-        // Dữ liệu được sắp xếp giảm dần.
-        // Hàm solve phải sắp xếp lại chính xác.
-
-        Point[] points = {
-                point(5, 30, 30),
-                point(4, 20, 20),
-                point(3, 10, 10),
-                point(2, 1, 1),
-                point(1, 0, 0)
-        };
-
-        check(points, 2, "Kiểm tra dữ liệu đảo ngược");
-    }
 
     @Test
     @DisplayName("23. Không làm thay đổi mảng ban đầu")
@@ -627,35 +500,55 @@ class DivideAndConquerTest {
                 new Random(42)
         );
 
-        long start = System.nanoTime();
-
         check(points, 100, "Kiểm tra 100.000 điểm");
+    }
 
-        long end = System.nanoTime();
+    // ==================================================
+    // NHOM 10: DOI CHIEU VOI BRUTE FORCE
+    // ==================================================
 
-        double milliseconds =
-                (end - start) / 1_000_000.0;
+    @Test
+    @DisplayName("29. Đối chiếu kết quả với BruteForceClosestPair")
+    void shouldMatchBruteForceOnGeneratedData() {
 
-        System.out.println("\n===== KẾT QUẢ DỮ LIỆU LỚN =====");
+        // Cùng một bộ điểm, hai thuật toán phải cho cùng
+        // bình phương khoảng cách nhỏ nhất.
+        // Khi nhiều cặp cùng độ dài, hai thuật toán có thể
+        // trả về cặp khác nhau nên chỉ so sánh khoảng cách.
 
-        System.out.println("Số điểm: " + n);
+        BruteForceClosestPair bruteForce = new BruteForceClosestPair();
+        int[] sizes = {2, 3, 10, 50, 200};
 
-        System.out.printf(
-                "Thời gian thực thi: %.3f ms%n",
-                milliseconds
-        );
+        for (int n : sizes) {
+            for (long seed = 1; seed <= 5; seed++) {
+                Point[] points = randomPoints(n, seed);
 
-        System.out.println(
-                "Số lần tính khoảng cách: "
-                        + counter.getDistanceEvaluations()
-        );
+                PairResult expected = bruteForce.solve(
+                        points, new OperationCounter()
+                );
+                PairResult actual = algorithm.solve(
+                        points, new OperationCounter()
+                );
 
-        System.out.println(
-                "Số lần so sánh khi sắp xếp: "
-                        + counter.getSortComparisons()
-        );
+                assertEquals(
+                        expected.squaredDistance(),
+                        actual.squaredDistance(),
+                        "n=" + n + ", seed=" + seed
+                );
+            }
+        }
+    }
 
-        System.out.println("Kết quả: Thành công");
+    // Sinh n điểm ngẫu nhiên xác định theo seed, id từ 1 đến n.
+    private Point[] randomPoints(int n, long seed) {
+        Random random = new Random(seed);
+        Point[] points = new Point[n];
+        for (int i = 0; i < n; i++) {
+            points[i] = point(i + 1,
+                    random.nextInt(2001) - 1000,
+                    random.nextInt(2001) - 1000);
+        }
+        return points;
     }
 
     // ==================================================

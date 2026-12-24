@@ -3,7 +3,10 @@ package geopair.algo;
 import geopair.metrics.OperationCounter;
 import geopair.model.PairResult;
 import geopair.model.Point;
+import geopair.util.Distance;
 import org.junit.jupiter.api.Test;
+
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -201,6 +204,76 @@ class BruteForceClosestPairTest {
 
         assertEquals(7L, counter.getDistanceEvaluations());
         assertEquals(1L, counter.getSortComparisons());
+    }
+
+    @Test
+    void shouldRejectDuplicateIds() {
+        Point[] points = {
+                new Point(1, 0, 0),
+                new Point(2, 10, 0),
+                new Point(1, 20, 0),
+                new Point(3, 30, 0)
+        };
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> algorithm.solve(points, new OperationCounter())
+        );
+    }
+
+    @Test
+    void shouldThrowOnDistanceOverflow() {
+        Point[] points = {
+                new Point(1, Integer.MIN_VALUE, 0),
+                new Point(2, Integer.MAX_VALUE, 0)
+        };
+
+        assertThrows(
+                ArithmeticException.class,
+                () -> algorithm.solve(points, new OperationCounter())
+        );
+    }
+
+    @Test
+    void shouldReturnTrueMinimumOnRandomData() {
+        // Kiểm tra độc lập: duyệt lại mọi cặp trong test,
+        // khẳng định không cặp nào nhỏ hơn kết quả trả về
+        // và cặp trả về thực sự có khoảng cách đúng.
+        for (long seed = 1; seed <= 5; seed++) {
+            Point[] points = randomPoints(50, seed);
+            OperationCounter counter = new OperationCounter();
+
+            PairResult result = algorithm.solve(points, counter);
+
+            long min = Long.MAX_VALUE;
+            for (int i = 0; i < points.length; i++) {
+                for (int j = i + 1; j < points.length; j++) {
+                    long d2 = Distance.squared(points[i], points[j]);
+                    if (d2 < min) {
+                        min = d2;
+                    }
+                }
+            }
+
+            assertEquals(min, result.squaredDistance(), "seed=" + seed);
+            assertEquals(
+                    result.squaredDistance(),
+                    Distance.squared(result.first(), result.second()),
+                    "seed=" + seed
+            );
+        }
+    }
+
+    // Sinh n điểm ngẫu nhiên xác định theo seed, id từ 1 đến n.
+    private static Point[] randomPoints(int n, long seed) {
+        Random random = new Random(seed);
+        Point[] points = new Point[n];
+        for (int i = 0; i < n; i++) {
+            points[i] = new Point(i + 1,
+                    random.nextInt(2001) - 1000,
+                    random.nextInt(2001) - 1000);
+        }
+        return points;
     }
 
     private static boolean isPair(
