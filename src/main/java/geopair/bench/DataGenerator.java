@@ -19,9 +19,9 @@ public final class DataGenerator {
     }
 
     public static Point[] generate(DataType type, int n, int seed) {
-        Objects.requireNonNull(type, "Type must not be null");
+        Objects.requireNonNull(type, "Loai du lieu khong duoc null");
         if (n < 2) {
-            throw new IllegalArgumentException("At least two points are required");
+            throw new IllegalArgumentException("Can it nhat hai diem");
         }
         return type.generate(n, new Random(Objects.hash(type.label(), n, seed)));
     }
@@ -45,9 +45,9 @@ public final class DataGenerator {
                     PointFileIO.write(fileFor(root, type, n, seed), generate(type, n, seed));
                     files++;
                 }
-                System.out.printf("%-10s n = %,9d  (%d seeds)%n", type.label(), n, SEEDS.length);
+                System.out.printf("%-10s n = %,9d  (%d gia tri khoi tao)%n", type.label(), n, SEEDS.length);
             }
         }
-        System.out.printf("Generated %d files in %s%n", files, root.toAbsolutePath());
+        System.out.printf("Da sinh %d tep trong %s%n", files, root.toAbsolutePath());
     }
 }

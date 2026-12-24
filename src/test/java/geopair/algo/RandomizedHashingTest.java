@@ -12,7 +12,7 @@ class RandomizedHashingTest {
     private final RandomizedHashing algorithm =
             new RandomizedHashing();
 
-    // Test 1: Chỉ có hai điểm
+    // Test 1: Chi co hai diem
     @Test
     void testTwoPoints() {
         Point[] points = {
@@ -25,10 +25,10 @@ class RandomizedHashingTest {
         );
 
         assertEquals(25L, result.squaredDistance(),
-                "Khoảng cách bình phương phải bằng 25");
+                "Khoang cach binh phuong phai bang 25");
     }
 
-    // Test 2: Ba điểm có một cặp gần nhất
+    // Test 2: Ba diem co mot cap gan nhat
     @Test
     void testThreePoints() {
         Point[] points = {
@@ -42,10 +42,10 @@ class RandomizedHashingTest {
         );
 
         assertEquals(2L, result.squaredDistance(),
-                "Khoảng cách bình phương phải bằng 2");
+                "Khoang cach binh phuong phai bang 2");
     }
 
-    // Test 3: Hai điểm trùng tọa độ
+    // Test 3: Hai diem trung toa do
     @Test
     void testDuplicatePoints() {
         Point[] points = {
@@ -59,10 +59,10 @@ class RandomizedHashingTest {
         );
 
         assertEquals(0L, result.squaredDistance(),
-                "Hai điểm trùng nhau phải có khoảng cách bằng 0");
+                "Hai diem trung nhau phai co khoang cach bang 0");
     }
 
-    // Test 4: Các điểm có tọa độ âm
+    // Test 4: Cac diem co toa do am
     @Test
     void testNegativeCoordinates() {
         Point[] points = {
@@ -77,10 +77,10 @@ class RandomizedHashingTest {
         );
 
         assertEquals(2L, result.squaredDistance(),
-                "Thuật toán phải xử lý đúng tọa độ âm");
+                "Thuat toan phai xu ly dung toa do am");
     }
 
-    // Test 5: Các điểm nằm trên cùng đường ngang
+    // Test 5: Cac diem nam tren cung duong ngang
     @Test
     void testSameY() {
         Point[] points = {
@@ -95,10 +95,10 @@ class RandomizedHashingTest {
         );
 
         assertEquals(1L, result.squaredDistance(),
-                "Khoảng cách bình phương phải bằng 1");
+                "Khoang cach binh phuong phai bang 1");
     }
 
-    // Test 6: Các điểm nằm trên cùng đường dọc
+    // Test 6: Cac diem nam tren cung duong doc
     @Test
     void testSameX() {
         Point[] points = {
@@ -113,10 +113,10 @@ class RandomizedHashingTest {
         );
 
         assertEquals(4L, result.squaredDistance(),
-                "Khoảng cách bình phương phải bằng 4");
+                "Khoang cach binh phuong phai bang 4");
     }
 
-    // Test 7: Có nhiều cặp cùng khoảng cách nhỏ nhất
+    // Test 7: Co nhieu cap cung khoang cach nho nhat
     @Test
     void testMultipleClosestPairs() {
         Point[] points = {
@@ -131,10 +131,10 @@ class RandomizedHashingTest {
         );
 
         assertEquals(4L, result.squaredDistance(),
-                "Phải tìm được một trong các cặp gần nhất");
+                "Phai tim duoc mot trong cac cap gan nhat");
     }
 
-    // Test 8: Nhiều điểm nằm rải rác
+    // Test 8: Nhieu diem nam rai rac
     @Test
     void testMultiplePoints() {
         Point[] points = {
@@ -153,10 +153,10 @@ class RandomizedHashingTest {
         );
 
         assertEquals(2L, result.squaredDistance(),
-                "Phải tìm được cặp điểm (10,10) và (11,11)");
+                "Phai tim duoc cap diem (10,10) va (11,11)");
     }
 
-    // Test 9: Mảng chỉ có một điểm
+    // Test 9: Mang chi co mot diem
     @Test
     void testSinglePoint() {
         Point[] points = {
@@ -167,10 +167,10 @@ class RandomizedHashingTest {
                 () -> algorithm.solve(
                         points, new OperationCounter()
                 ),
-                "Phải báo lỗi khi có ít hơn hai điểm");
+                "Phai bao loi khi co it hon hai diem");
     }
 
-    // Test 10: Mảng rỗng
+    // Test 10: Mang rong
     @Test
     void testEmptyArray() {
         Point[] points = {};
@@ -179,6 +179,6 @@ class RandomizedHashingTest {
                 () -> algorithm.solve(
                         points, new OperationCounter()
                 ),
-                "Phải báo lỗi khi mảng điểm rỗng");
+                "Phai bao loi khi mang diem rong");
     }
 }

@@ -8,7 +8,7 @@ public final class DivideAndConquerDemo {
     }
 
     public static void main(String[] args) {
-        System.out.println("Cap diem gan nhat - Divide and Conquer O(n log n)");
+        System.out.println("Cap diem gan nhat - Chia de tri cai tien O(n log n)");
         DivideAndConquerClosestPairDemo.runExample(new DivideAndConquer());
     }
 }

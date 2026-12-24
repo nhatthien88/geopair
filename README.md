@@ -1,87 +1,46 @@
-Bài tập lớn môn **Phân tích và Thiết kế Thuật toán** – Đề 12: *Closest Pair of Points*.
+# GeoPair
 
-## 1. Yêu cầu trước khi bắt đầu
+Tìm cặp điểm gần nhất trên mặt phẳng bằng bốn thuật toán Java: vét cạn, chia để trị, chia để trị cải tiến và lưới băm ngẫu nhiên.
 
-- Đã **chấp nhận lời mời collaborator** vào repository.
-- Cài **Git** và **JDK 21** (kiểm tra bằng `git --version` và `java -version`).
-- Có IntelliJ IDEA (khuyến nghị).
-- **Không cần cài Maven riêng**: dự án sử dụng Maven Wrapper (`mvnw.cmd`).
+[Báo cáo](docs/report.pdf) · [Số liệu](results/benchmark.csv) · [Đồ thị](plots/output/)
 
-## 2. Clone dự án (chỉ làm một lần)
+## Chạy demo
 
-Mở terminal tại thư mục muốn lưu dự án:
+Cần JDK 21. Chạy từ thư mục gốc của dự án:
 
 ```powershell
-git clone https://github.com/nhatthien88/geopair.git
-cd geopair
+.\mvnw.cmd test
+java -cp target/classes geopair.demo.CompareAlgorithmsDemo
 ```
 
-> `git clone` đã lấy code từ remote về máy. Không cần `git pull` ngay sau khi clone.
+Trên Linux hoặc macOS, dùng `sh mvnw test` thay cho lệnh đầu.
 
-## 3. Kiểm tra môi trường và build
+Demo so sánh cả bốn thuật toán trên [10.000 điểm ngẫu nhiên](tests/random/random_n10000_s1.txt).
 
-Trên Windows (CMD hoặc PowerShell), chạy tại thư mục gốc dự án:
+## Dữ liệu
 
-```powershell
-git --version
-java -version
-.\mvnw.cmd --version
-.\mvnw.cmd clean test
+Dòng đầu ghi số điểm `n`. Mỗi dòng tiếp theo ghi hai tọa độ nguyên `x y` cách nhau bằng dấu cách. Chương trình gán ID từ 0 theo thứ tự đọc.
+
+Trong tên tệp `random_n10000_s1.txt`, `random` là loại dữ liệu, `n10000` là số điểm và `s1` là seed 1.
+
+## Benchmark
+
+Repo có sẵn 90 tệp. Chạy hai lệnh sau để sinh đủ 135 tệp và đo lại trên toàn bộ dữ liệu:
+
+```sh
+java -cp target/classes geopair.bench.DataGenerator target/data
+java -cp target/classes geopair.bench.BenchmarkRunner target/data results/run.csv 1000000 5000 5
 ```
 
-Mong đợi: Java/Maven Wrapper sử dụng **JDK 21** và lệnh test báo `BUILD SUCCESS`. Khi chưa có unit test, `BUILD SUCCESS` chỉ xác nhận build, **không** có nghĩa là đã chạy test.
+Mỗi thuật toán chạy 5 lượt đo, tối đa 1 triệu điểm. Vét cạn dừng ở 5.000 điểm. Dùng tên CSV mới nếu `results/run.csv` đã tồn tại.
 
-Mở thư mục `geopair` bằng IntelliJ IDEA và chọn **Project SDK = JDK 21**.
+## Vẽ đồ thị
 
-> Thư viện Java (JUnit...) được Maven **tự tải** ở lần chạy đầu tiên (cần Internet), không cần cài tay.
+Dùng Python 3.10 trở lên:
 
-## 3.1. Cài môi trường Python (để vẽ đồ thị)
-
-Phần vẽ đồ thị (`plots/plot.py`) dùng Python. Cần **Python 3.10+** (kiểm tra bằng `python --version`). Thư mục `.venv/` không được commit lên Git nên mỗi thành viên tự tạo **một lần**:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r plots\requirements.txt
+```sh
+python -m pip install -r plots/requirements.txt
+python plots/plot.py
 ```
 
-Kiểm tra: `python -c "import matplotlib, pandas, numpy; print('OK')"` phải in `OK`.
-
-- Nếu PowerShell báo lỗi *running scripts is disabled*, chạy `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` rồi kích hoạt lại, hoặc dùng CMD: `.\.venv\Scripts\activate.bat`.
-- Mỗi lần mở terminal mới cần kích hoạt lại `.venv` trước khi chạy script Python.
-- Trong IntelliJ IDEA: **File → Project Structure → SDKs → Add Python SDK → Existing** và chọn `.venv\Scripts\python.exe`.
-- Cài thêm thư viện mới thì ghi vào `plots/requirements.txt` rồi commit.
-
-## 4. Tạo nhánh riêng trước khi làm việc
-
-Đảm bảo đang lấy bản `main` mới nhất:
-
-```powershell
-git switch main
-git pull --ff-only origin main
-```
-
-Tạo nhánh của mình (**thay** `ten-cua-ban` bằng tên GitHub hoặc tên ngắn không dấu):
-
-```powershell
-git switch -c dev/ten-cua-ban
-git push -u origin dev/ten-cua-ban
-```
-
-Kiểm tra nhánh hiện tại:
-
-```powershell
-git branch --show-current
-git status
-```
-
-**Quy ước nhóm:** Không commit/push trực tiếp lên `main`. Khi hoàn thành một phần việc, tạo Pull Request từ nhánh của mình vào `main` để nhóm review.
-
-## 5. Khi quay lại làm việc vào các ngày sau
-
-```powershell
-git switch dev/ten-cua-ban
-git pull --ff-only
-```
-
+Mặc định script đọc `results/benchmark.csv`. Để vẽ từ lần đo mới, chạy `python plots/plot.py results/run.csv`. Ảnh trong `plots/output/` sẽ được ghi đè.

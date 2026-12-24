@@ -16,7 +16,7 @@ public final class DivideAndConquer implements ClosestPairAlgorithm {
         ClosestPairInput.validate(points, counter);
         Point[] px = points.clone();
         Point[] py = points.clone();
-        // Sắp xếp theo X và Y
+        // Sap xep theo X va Y
         Arrays.sort(px, (a, b) -> {
             counter.incrementSortComparisons();
             return Integer.compare(a.x(), b.x());
@@ -31,7 +31,7 @@ public final class DivideAndConquer implements ClosestPairAlgorithm {
             Point[] px, Point[] py, OperationCounter counter
     ) {
         int n = px.length;
-        // 1. Trường hợp cơ sở
+        // 1. Truong hop co so
         if (n <= 3) {
             PairResult best = null;
             for (int i = 0; i < n - 1; i++) {
@@ -41,7 +41,7 @@ public final class DivideAndConquer implements ClosestPairAlgorithm {
             }
             return best;
         }
-        // 2. Chia đôi theo X
+        // 2. Chia doi theo X
         int mid = n / 2;
         long midX = px[mid].x();
         Point[] leftX = Arrays.copyOfRange(px, 0, mid);
@@ -50,7 +50,7 @@ public final class DivideAndConquer implements ClosestPairAlgorithm {
         for (Point p : leftX) {
             leftIds.add(p.id());
         }
-        // Chia theo Y, giữ nguyên thứ tự
+        // Chia theo Y, giu nguyen thu tu
         Point[] leftY = new Point[mid];
         Point[] rightY = new Point[n - mid];
         int l = 0, r = 0;
@@ -61,12 +61,12 @@ public final class DivideAndConquer implements ClosestPairAlgorithm {
                 rightY[r++] = p;
             }
         }
-        // 3. Đệ quy hai nửa
+        // 3. De quy hai nua
         PairResult left = closest(leftX, leftY, counter);
         PairResult right = closest(rightX, rightY, counter);
         PairResult best = left.squaredDistance() <= right.squaredDistance()
                 ? left : right;
-        // 4. Tạo Strip
+        // 4. Tao Strip
         List<Point> strip = new ArrayList<>();
         for (Point p : py) {
             long dx = p.x() - midX;
@@ -74,7 +74,7 @@ public final class DivideAndConquer implements ClosestPairAlgorithm {
                 strip.add(p);
             }
         }
-        // 5. Kiểm tra tối đa 7 điểm tiếp theo
+        // 5. Kiem tra toi da 7 diem tiep theo
         for (int i = 0; i < strip.size(); i++) {
             Point a = strip.get(i);
             for (int j = i + 1; j < strip.size() && j <= i + 7; j++) {

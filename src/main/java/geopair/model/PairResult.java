@@ -8,16 +8,16 @@ public record PairResult(
         long squaredDistance
 ) {
     public PairResult {
-        Objects.requireNonNull(first, "First point must not be null");
-        Objects.requireNonNull(second, "Second point must not be null");
+        Objects.requireNonNull(first, "Diem thu nhat khong duoc null");
+        Objects.requireNonNull(second, "Diem thu hai khong duoc null");
         if (first.id() == second.id()) {
             throw new IllegalArgumentException(
-                    "A pair must contain two distinct points"
+                    "Mot cap phai gom hai diem khac ID"
             );
         }
         if (squaredDistance < 0) {
             throw new IllegalArgumentException(
-                    "Squared distance must not be negative"
+                    "Binh phuong khoang cach khong duoc am"
             );
         }
     }

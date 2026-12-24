@@ -13,18 +13,18 @@ public class ClosestPairInput {
     }
 
     public static void validate(Point[] points, OperationCounter counter){
-        Objects.requireNonNull(points, "Points must not be null");
-        Objects.requireNonNull(counter, "Counter must not be null");
+        Objects.requireNonNull(points, "Mang diem khong duoc null");
+        Objects.requireNonNull(counter, "Bo dem khong duoc null");
 
         if(points.length < 2){
-            throw new IllegalArgumentException("At least two points are required");
+            throw new IllegalArgumentException("Can it nhat hai diem");
         }
 
         Set<Integer> ids = new HashSet<>();
         for (Point point : points) {
-            Objects.requireNonNull(point, "Points must not be null");
+            Objects.requireNonNull(point, "Diem khong duoc null");
             if (!ids.add(point.id())) {
-                throw new IllegalArgumentException("Point IDs must be unique");
+                throw new IllegalArgumentException("ID cua cac diem phai khac nhau");
             }
         }
     }

@@ -49,7 +49,7 @@ class DivideAndConquerClosestPairTest {
         assertEquals(25L, result.squaredDistance());
         assertEquals(3L, counter.getDistanceEvaluations());
     }
-        // 	Tọa độ lớn ±10^9
+        // 	Toa do lon ±10^9
     @Test
     void shouldUseLongForLargeCoordinates() {
         Point[] points = {
@@ -61,7 +61,7 @@ class DivideAndConquerClosestPairTest {
 
         assertEquals(8_000_000_000_000_000_000L, result.squaredDistance());
     }
-        // 	8 điểm trong báo cáo
+        // 	8 diem trong bao cao
     @Test
     void shouldFindClosestPairAcrossTheSplitInReportExample() {
         Point[] points = {
@@ -74,11 +74,11 @@ class DivideAndConquerClosestPairTest {
 
         PairResult result = algorithm.solve(points, counter);
 
-        // Mảng bắt đầu từ 0 nên P4 ở vị trí 3, P5 ở vị trí 4.
+        // Mang bat dau tu 0 nen P4 o vi tri 3, P5 o vi tri 4.
         assertEquals(points[3], result.first());
         assertEquals(points[4], result.second());
         assertEquals(2L, result.squaredDistance());
-        // Bảng 2.4: 4 cặp ở đáy đệ quy và 2 + 5 + 1 cặp trong ba dải.
+        // Bang 2.4: 4 cap o day de quy va 2 + 5 + 1 cap trong ba dai.
         assertEquals(12L, counter.getDistanceEvaluations());
         assertTrue(counter.getSortComparisons() > points.length - 1);
     }
@@ -101,7 +101,7 @@ class DivideAndConquerClosestPairTest {
         // so sanh voi thuat toan vet can 
     @Test
     void shouldMatchBruteForceOnGeneratedData() {
-        // Cùng một bộ điểm, hai thuật toán phải cho cùng khoảng cách nhỏ nhất.
+        // Cung mot bo diem, hai thuat toan phai cho cung khoang cach nho nhat.
         int[] sizes = {4, 5, 9, 32, 101};
         for (DataType type : DataType.values()) {
             for (int n : sizes) {
@@ -118,12 +118,12 @@ class DivideAndConquerClosestPairTest {
         PairResult expected = bruteForce.solve(points, new OperationCounter());
         PairResult actual = algorithm.solve(points, new OperationCounter());
 
-        String testCase = "Dữ liệu " + type.label() + ", " + n + " điểm, mã khởi tạo " + seed;
+        String testCase = "Du lieu " + type.label() + ", " + n + " diem, ma khoi tao " + seed;
         assertEquals(expected.squaredDistance(), actual.squaredDistance(), testCase);
         long d2 = Distance.squared(actual.first(), actual.second());
         assertEquals(actual.squaredDistance(), d2, testCase);
     }
-       // bộ đếm được sử dụng lại 
+       // bo dem duoc su dung lai
     @Test
     void shouldAccumulateCountsWhenCounterIsReused() {
         Point[] points = {new Point(1, 3, 0), new Point(2, 1, 0)};
@@ -138,11 +138,11 @@ class DivideAndConquerClosestPairTest {
          // mang point = null
     @Test
     void shouldRejectNullArray() {
-        // assertThrows kiểm tra xem hàm solve có báo đúng lỗi hay không.
+        // assertThrows kiem tra xem ham solve co bao dung loi hay khong.
         assertThrows(NullPointerException.class,
                 () -> algorithm.solve(null, new OperationCounter()));
     }
-        // 	Counter bằng null
+        // 	Counter bang null
     @Test
     void shouldRejectNullCounter() {
         Point[] points = {new Point(1, 0, 0), new Point(2, 1, 1)};

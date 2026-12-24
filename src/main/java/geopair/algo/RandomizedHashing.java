@@ -9,22 +9,32 @@ import geopair.util.Distance;
 import java.util.*;
 
 public final class RandomizedHashing implements ClosestPairAlgorithm {
-    // Chỉ số ô lưới, dùng làm khóa của bảng băm
+    // Chi so o luoi, dung lam khoa cua bang bam
     private record Cell(long x, long y) {}
-    private final Random random = new Random();
+    private final Random random;
+
+    public RandomizedHashing() {
+        this.random = new Random();
+    }
+
+    // Dung seed co dinh de lap lai thu tu xao tron khi do.
+    public RandomizedHashing(long seed) {
+        this.random = new Random(seed);
+    }
+
     @Override
     public PairResult solve(Point[] points, OperationCounter counter) {
         ClosestPairInput.validate(points, counter);
         Point[] p = points.clone();
 
-        // 1. Xáo trộn ngẫu nhiên (Fisher-Yates)
+        // 1. Xao tron ngau nhien (Fisher-Yates)
         for (int i = p.length - 1; i > 0; i--) {
             int j = random.nextInt(i + 1);
             Point tmp = p[i];
             p[i] = p[j];
             p[j] = tmp;
         }
-        // 2. Khởi tạo bằng 2 điểm đầu
+        // 2. Khoi tao bang 2 diem dau
         PairResult best = better(null, p[0], p[1], counter);
         if (best.squaredDistance() == 0) {
             return best;
@@ -32,12 +42,12 @@ public final class RandomizedHashing implements ClosestPairAlgorithm {
         double side = cellSide(best);
         Map<Cell, Point> grid = buildGrid(p, 2, side);
 
-        // 3. Thêm từng điểm còn lại
+        // 3. Them tung diem con lai
         for (int i = 2; i < p.length; i++) {
             Point a = p[i];
             Cell c = cellOf(a, side);
             PairResult candidate = best;
-            // Kiểm tra 5 x 5 = 25 ô xung quanh
+            // Kiem tra 5 x 5 = 25 o xung quanh
             for (long dx = -2; dx <= 2; dx++) {
                 for (long dy = -2; dy <= 2; dy++) {
                     Point b = grid.get(new Cell(c.x() + dx, c.y() + dy));
@@ -47,7 +57,7 @@ public final class RandomizedHashing implements ClosestPairAlgorithm {
                 }
             }
             if (candidate != best) {
-                // Tìm được cặp gần hơn: xây lại lưới
+                // Tim duoc cap gan hon: xay lai luoi
                 best = candidate;
                 if (best.squaredDistance() == 0) {
                     return best;
@@ -60,7 +70,7 @@ public final class RandomizedHashing implements ClosestPairAlgorithm {
         }
         return best;
     }
-    // Cạnh ô = d / 2
+    // Canh o = d / 2
     private double cellSide(PairResult best) {
         return Math.sqrt(best.squaredDistance()) / 2.0;
     }
@@ -70,7 +80,7 @@ public final class RandomizedHashing implements ClosestPairAlgorithm {
                 (long) Math.floor(p.y() / side)
         );
     }
-    // Đưa count điểm đầu tiên vào bảng băm
+    // Dua count diem dau tien vao bang bam
     private Map<Cell, Point> buildGrid(Point[] p, int count, double side) {
         Map<Cell, Point> grid = new HashMap<>();
         for (int i = 0; i < count; i++) {

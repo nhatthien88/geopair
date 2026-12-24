@@ -33,7 +33,8 @@ class BenchmarkRunnerTest {
         Path csv = dir.resolve("runs.csv");
         BenchmarkRunner.main(new String[]{"tests", csv.toString(), "100", "100", "2"});
         var rows = Files.readAllLines(csv);
-        assertEquals(1 + 15 * 3 * 2, rows.size());
+        assertEquals(1 + 15 * 4 * 2, rows.size());
+        assertEquals(30, rows.stream().filter(r -> r.contains(",RandomizedHashing,")).count());
         for (String row : rows.subList(1, rows.size())) {
             String[] fields = row.split(",");
             assertEquals(9, fields.length);

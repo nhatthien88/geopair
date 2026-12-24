@@ -8,8 +8,8 @@ public final class Distance {
 
     }
     public static long squared(Point a, Point b) {
-        Objects.requireNonNull(a, "First point must not be null");
-        Objects.requireNonNull(b, "Second point must not be null");
+        Objects.requireNonNull(a, "Diem thu nhat khong duoc null");
+        Objects.requireNonNull(b, "Diem thu hai khong duoc null");
 
         long dx = (long) a.x() - b.x();
         long dy = (long) a.y() - b.y();

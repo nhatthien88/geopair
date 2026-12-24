@@ -14,11 +14,11 @@ public final class DivideAndConquerClosestPair implements ClosestPairAlgorithm {
     public PairResult solve(Point[] points, OperationCounter counter) {
         ClosestPairInput.validate(points, counter);
 
-        // Sắp xếp bản sao để không làm thay đổi thứ tự mảng ban đầu.
+        // Sap xep ban sao de khong lam thay doi thu tu mang ban dau.
         Point[] px = points.clone();
 
-        // Arrays.sort so sánh a với b. Điểm có x nhỏ hơn đứng trước.
-        // Nếu hai điểm có cùng x thì xét id.
+        // Arrays.sort so sanh a voi b. Diem co x nho hon dung truoc.
+        // Neu hai diem co cung x thi xet id.
         Arrays.sort(px, (a, b) -> {
             counter.incrementSortComparisons();
             if (a.x() == b.x()) {
@@ -30,26 +30,26 @@ public final class DivideAndConquerClosestPair implements ClosestPairAlgorithm {
         return rec(px, 0, px.length, counter);
     }
 
-    // Xét từ vị trí lo đến hi - 1. Ví dụ [0, 4) gồm các vị trí 0, 1, 2, 3.
+    // Xet tu vi tri lo den hi - 1. Vi du [0, 4) gom cac vi tri 0, 1, 2, 3.
     private PairResult rec(Point[] px, int lo, int hi, OperationCounter counter) {
         int n = hi - lo;
         if (n <= 3) {
             return bruteForce(px, lo, hi, counter);
         }
 
-        // 1. Chia đôi. Điểm ở vị trí mid thuộc nửa phải.
+        // 1. Chia doi. Diem o vi tri mid thuoc nua phai.
         int mid = lo + n / 2;
         int x0 = px[mid].x();
         PairResult left = rec(px, lo, mid, counter);
         PairResult right = rec(px, mid, hi, counter);
 
-        // 2. Giữ cặp gần nhất trong hai kết quả vừa tìm được.
+        // 2. Giu cap gan nhat trong hai ket qua vua tim duoc.
         PairResult best = left;
         if (right.squaredDistance() < left.squaredDistance()) {
             best = right;
         }
 
-        // 3. Chỉ đưa vào dải những điểm đủ gần đường chia x = x0.
+        // 3. Chi dua vao dai nhung diem du gan duong chia x = x0.
         Point[] strip = new Point[n];
         int size = 0;
         for (int i = lo; i < hi; i++) {
@@ -60,8 +60,8 @@ public final class DivideAndConquerClosestPair implements ClosestPairAlgorithm {
             }
         }
 
-        // 4. Mỗi lần gộp đều sắp xếp lại các điểm trong dải theo y.
-        // Mảng có n chỗ nhưng chỉ có size chỗ đầu tiên chứa điểm.
+        // 4. Moi lan gop deu sap xep lai cac diem trong dai theo y.
+        // Mang co n cho nhung chi co size cho dau tien chua diem.
         Arrays.sort(strip, 0, size, (a, b) -> {
             counter.incrementSortComparisons();
             if (a.y() == b.y()) {
@@ -70,11 +70,11 @@ public final class DivideAndConquerClosestPair implements ClosestPairAlgorithm {
             return Integer.compare(a.y(), b.y());
         });
 
-        // 5. Kiểm tra xem có cặp nào gần hơn nằm ở hai bên đường chia.
+        // 5. Kiem tra xem co cap nao gan hon nam o hai ben duong chia.
         return scanStrip(strip, size, best, counter);
     }
 
-    // Chỉ xét đoạn [lo, hi) để không phải sao chép mảng con.
+    // Chi xet doan [lo, hi) de khong phai sao chep mang con.
     private PairResult bruteForce(Point[] px, int lo, int hi, OperationCounter counter) {
         PairResult best = null;
         for (int i = lo; i < hi - 1; i++) {
@@ -91,7 +91,7 @@ public final class DivideAndConquerClosestPair implements ClosestPairAlgorithm {
             for (int j = i + 1; j < size; j++) {
                 long dy = (long) strip[j].y() - strip[i].y();
 
-                // Dải đã sắp theo y nên đi tiếp chỉ làm độ lệch y tăng hoặc giữ nguyên.
+                // Dai da sap theo y nen di tiep chi lam do lech y tang hoac giu nguyen.
                 if (dy * dy >= best.squaredDistance()) {
                     break;
                 }
@@ -105,9 +105,9 @@ public final class DivideAndConquerClosestPair implements ClosestPairAlgorithm {
         long d2 = Distance.squared(a, b);
         counter.incrementDistanceEvaluations();
 
-        // Lần đầu chưa có cặp nào. Các lần sau chỉ đổi nếu tìm được cặp gần hơn.
+        // Lan dau chua co cap nao. Cac lan sau chi doi neu tim duoc cap gan hon.
         if (best == null || d2 < best.squaredDistance()) {
-            // Trả về hai điểm theo thứ tự id tăng dần.
+            // Tra ve hai diem theo thu tu id tang dan.
             if (a.id() < b.id()) {
                 return new PairResult(a, b, d2);
             }

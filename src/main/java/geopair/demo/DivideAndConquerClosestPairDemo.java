@@ -12,12 +12,12 @@ public final class DivideAndConquerClosestPairDemo {
     }
 
     public static void main(String[] args) {
-        System.out.println("Cap diem gan nhat - Divide and Conquer O(n log n)");
+        System.out.println("Cap diem gan nhat - Chia de tri O(n log^2 n)");
         runExample(new DivideAndConquerClosestPair());
     }
 
     static void runExample(ClosestPairAlgorithm algorithm) {
-        // Mỗi điểm được tạo theo thứ tự Point(id, x, y).
+        // Moi diem duoc tao theo thu tu Point(id, x, y).
         Point[] points = {
                 new Point(1, 1, 1),
                 new Point(2, 2, 7),
@@ -29,21 +29,21 @@ public final class DivideAndConquerClosestPairDemo {
                 new Point(8, 13, 4)
         };
 
-        System.out.println("Các điểm đầu vào:");
+        System.out.println("Cac diem dau vao:");
         for (Point point : points) {
             System.out.printf(
                     "P%d = (%d, %d)%n", point.id(), point.x(), point.y()
             );
         }
 
-        // Gọi solve để tìm cặp gần nhất. Bộ đếm ghi lại số phép toán.
+        // Goi solve de tim cap gan nhat. Bo dem ghi lai so phep toan.
         OperationCounter counter = new OperationCounter();
         PairResult result = algorithm.solve(points, counter);
 
         int a = result.first().id();
         int b = result.second().id();
-        System.out.printf("%nCap gan nhat: P%d và P%d%n", Math.min(a, b), Math.max(a, b));
-        System.out.println("BBinh phuong khoang cach d²: " + result.squaredDistance());
+        System.out.printf("%nCap gan nhat: P%d va P%d%n", Math.min(a, b), Math.max(a, b));
+        System.out.println("Binh phuong khoang cach d^2: " + result.squaredDistance());
         System.out.println("So lan tinh khoang cach: " + counter.getDistanceEvaluations());
         System.out.println("So lan so sanh khi sap xep: " + counter.getSortComparisons());
     }

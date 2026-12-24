@@ -4,6 +4,7 @@ import geopair.algo.BruteForceClosestPair;
 import geopair.algo.ClosestPairAlgorithm;
 import geopair.algo.DivideAndConquerClosestPair;
 import geopair.algo.DivideAndConquer;
+import geopair.algo.RandomizedHashing;
 import geopair.metrics.OperationCounter;
 import geopair.model.Point;
 import geopair.util.PointFileIO;
@@ -15,11 +16,14 @@ import java.nio.file.StandardOpenOption;
 import java.util.Locale;
 
 public final class BenchmarkRunner {
-    private static final ClosestPairAlgorithm[] ALGORITHMS = {
-            new BruteForceClosestPair(),
-            new DivideAndConquerClosestPair(),
-            new DivideAndConquer()
-    };
+    private static ClosestPairAlgorithm[] algorithms(long shuffleSeed) {
+        return new ClosestPairAlgorithm[]{
+                new BruteForceClosestPair(),
+                new DivideAndConquerClosestPair(),
+                new DivideAndConquer(),
+                new RandomizedHashing(shuffleSeed)
+        };
+    }
 
     private BenchmarkRunner() {}
 
@@ -28,11 +32,11 @@ public final class BenchmarkRunner {
         Path output = Path.of(args.length > 1 ? args[1] : "results/benchmark.csv");
         int maxN = args.length > 2 ? Integer.parseInt(args[2]) : 1_000_000;
         int bruteLimit = args.length > 3 ? Integer.parseInt(args[3]) : 5_000;
-        int repeats = args.length > 4 ? Integer.parseInt(args[4]) : 3;
+        int repeats = args.length > 4 ? Integer.parseInt(args[4]) : 5;
         if (args.length > 5 || maxN < DataGenerator.SIZES[0] || bruteLimit < 0 || repeats < 1) {
-            throw new IllegalArgumentException("BenchmarkRunner [root] [csv] [maxN>=100] [bruteLimit>=0] [repeats>=1]");
+            throw new IllegalArgumentException("BenchmarkRunner [thu_muc] [tep_csv] [n_toi_da>=100] [gioi_han_vet_can>=0] [so_lan_do>=1]");
         }
-        // Kiểm tra đủ tệp trong phạm vi cần đo trước khi tạo CSV.
+        // Kiem tra du tep trong pham vi can do truoc khi tao CSV.
         int total = checkInputFiles(root, maxN);
         int completed = 0;
         long started = System.nanoTime();
@@ -45,23 +49,25 @@ public final class BenchmarkRunner {
                     for (int seed : DataGenerator.SEEDS) {
                         long fileStart = System.nanoTime();
                         Path file = DataGenerator.fileFor(root, type, n, seed);
-                        // Đọc một lần để các thuật toán chạy trên cùng dữ liệu.
+                        // Doc mot lan de cac thuat toan chay tren cung du lieu.
                         Point[] points = PointFileIO.read(file);
-                        if (points.length != n) throw new IOException("Sai số điểm trong " + file);
+                        if (points.length != n) throw new IOException("Sai so diem trong " + file);
                         long expected = -1;
-                        for (var algorithm : ALGORITHMS) {
+                        // Moi tep co mot chuoi xao tron rieng, gom ca luot lam nong.
+                        long shuffleSeed = 31L * (31L * type.ordinal() + n) + seed;
+                        for (var algorithm : algorithms(shuffleSeed)) {
                             if (algorithm instanceof BruteForceClosestPair && n > bruteLimit) continue;
                             String name = algorithm.getClass().getSimpleName();
-                            // Lượt 0 dùng để làm nóng JVM, không ghi vào CSV.
+                            // Luot 0 dung de lam nong JVM, khong ghi vao CSV.
                             for (int run = 0; run <= repeats; run++) {
                                 var counter = new OperationCounter();
-                                // Chỉ đo solve(), không tính thời gian đọc tệp và ghi CSV.
+                                // Chi do solve(), khong tinh thoi gian doc tep va ghi CSV.
                                 long start = System.nanoTime();
                                 var result = algorithm.solve(points, counter);
                                 long elapsed = System.nanoTime() - start;
-                                // Có thể có nhiều cặp gần nhất, chỉ đối chiếu bình phương khoảng cách.
+                                // Co the co nhieu cap gan nhat, chi doi chieu binh phuong khoang cach.
                                 if (expected >= 0 && result.squaredDistance() != expected) {
-                                    throw new IllegalStateException("Sai lệch kết quả " + name + " tại " + file);
+                                    throw new IllegalStateException("Sai lech ket qua " + name + " tai " + file);
                                 }
                                 expected = result.squaredDistance();
                                 if (run > 0) {
@@ -72,14 +78,14 @@ public final class BenchmarkRunner {
                             }
                         }
                         writer.flush();
-                        System.out.printf(Locale.ROOT, "[%03d/%03d] %-32s DONE %9.2f ms%s%n",
+                        System.out.printf(Locale.ROOT, "[%03d/%03d] %-32s XONG %9.2f ms%s%n",
                                 ++completed, total, file.getFileName(), (System.nanoTime() - fileStart) / 1e6,
-                                n > bruteLimit ? " (bỏ qua vét cạn)" : "");
+                                n > bruteLimit ? " (bo qua vet can)" : "");
                     }
                 }
             }
         }
-        System.out.printf(Locale.ROOT, "Đã đo %d file trong %.2f giây.%nCSV: %s%n",
+        System.out.printf(Locale.ROOT, "Da do %d file trong %.2f giay.%nCSV: %s%n",
                 completed, (System.nanoTime() - started) / 1e9, output.toAbsolutePath());
     }
 
@@ -91,8 +97,8 @@ public final class BenchmarkRunner {
                 for (int seed : DataGenerator.SEEDS) {
                     Path file = DataGenerator.fileFor(root, type, n, seed);
                     if (!Files.isRegularFile(file) || !Files.isReadable(file)) {
-                        throw new IOException("Thiếu hoặc không đọc được tệp: " + file
-                                + ". Hãy kiểm tra thư mục dữ liệu hoặc dùng DataGenerator để sinh tệp.");
+                        throw new IOException("Thieu hoac khong doc duoc tep: " + file
+                                + ". Hay kiem tra thu muc du lieu hoac dung DataGenerator de sinh tep.");
                     }
                     count++;
                 }

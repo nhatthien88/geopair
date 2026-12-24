@@ -21,8 +21,8 @@ public final class BruteForceDemo {
                 new Point(3, 20, 20)
         };
 
-        System.out.println("DEMO BRUTE FORCE - CLOSEST PAIR");
-        System.out.println("Các điểm đầu vào:");
+        System.out.println("Cap diem gan nhat - Vet can O(n^2)");
+        System.out.println("Cac diem dau vao:");
         for (Point point : points) {
             System.out.printf(
                     "P%d = (%d, %d)%n", point.id(), point.x(), point.y()
@@ -34,7 +34,7 @@ public final class BruteForceDemo {
         PairResult result = algorithm.solve(points, counter);
 
         System.out.printf(
-                "%nCặp gần nhất: P%d và P%d%n",
+                "%nCap gan nhat: P%d va P%d%n",
                 result.first().id(), result.second().id()
         );
         System.out.println("Binh phuong khoang cach: " + result.squaredDistance());
@@ -43,7 +43,7 @@ public final class BruteForceDemo {
                 Math.sqrt(result.squaredDistance())
         );
         System.out.println("So lan tinh khoang cach: " + counter.getDistanceEvaluations());
-        System.out.println("Sa lan so sanh khi sap xep: " + counter.getSortComparisons());
+        System.out.println("So lan so sanh khi sap xep: " + counter.getSortComparisons());
         System.out.println("So cap theo n(n - 1) / 2: " + (long) points.length * (points.length - 1) / 2);
     }
 }

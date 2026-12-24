@@ -42,18 +42,18 @@ class DivideAndConquerTest {
     ) {
         PairResult result = assertDoesNotThrow(
                 () -> algorithm.solve(points, counter),
-                message + ": Thuật toán phát sinh ngoại lệ"
+                message + ": Thuat toan phat sinh ngoai le"
         );
 
         assertNotNull(
                 result,
-                message + ": Kết quả không được null"
+                message + ": Ket qua khong duoc null"
         );
 
         assertEquals(
                 expected,
                 result.squaredDistance(),
-                message + ": Bình phương khoảng cách không chính xác"
+                message + ": Binh phuong khoang cach khong chinh xac"
         );
     }
 
@@ -62,25 +62,25 @@ class DivideAndConquerTest {
     // ==================================================
 
     @Test
-    @DisplayName("01. Kiểm tra mảng points bằng null")
+    @DisplayName("01. Kiem tra mang points bang null")
     void testNullPoints() {
 
-        // Mảng null không thể sử dụng để tìm cặp điểm.
-        // Mong đợi hàm validate phát sinh NullPointerException.
+        // Mang null khong the su dung de tim cap diem.
+        // Mong doi ham validate phat sinh NullPointerException.
 
         assertThrows(
                 NullPointerException.class,
                 () -> algorithm.solve(null, counter),
-                "Lỗi: Thuật toán phải từ chối mảng null"
+                "Loi: Thuat toan phai tu choi mang null"
         );
     }
 
     @Test
-    @DisplayName("02. Kiểm tra counter bằng null")
+    @DisplayName("02. Kiem tra counter bang null")
     void testNullCounter() {
 
-        // Counter được sử dụng để thống kê số phép toán.
-        // Nếu counter null thì không thể gọi các hàm đếm.
+        // Counter duoc su dung de thong ke so phep toan.
+        // Neu counter null thi khong the goi cac ham dem.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -90,30 +90,30 @@ class DivideAndConquerTest {
         assertThrows(
                 NullPointerException.class,
                 () -> algorithm.solve(points, null),
-                "Lỗi: Thuật toán phải từ chối counter null"
+                "Loi: Thuat toan phai tu choi counter null"
         );
     }
 
     @Test
-    @DisplayName("03. Kiểm tra mảng rỗng")
+    @DisplayName("03. Kiem tra mang rong")
     void testEmptyArray() {
 
-        // Không có điểm nào nên không thể tạo thành một cặp.
+        // Khong co diem nao nen khong the tao thanh mot cap.
 
         Point[] points = {};
 
         assertThrows(
                 IllegalArgumentException.class,
                 () -> algorithm.solve(points, counter),
-                "Lỗi: Thuật toán phải từ chối mảng rỗng"
+                "Loi: Thuat toan phai tu choi mang rong"
         );
     }
 
     @Test
-    @DisplayName("04. Kiểm tra mảng chỉ có một điểm")
+    @DisplayName("04. Kiem tra mang chi co mot diem")
     void testSinglePoint() {
 
-        // Bài toán yêu cầu ít nhất hai điểm.
+        // Bai toan yeu cau it nhat hai diem.
 
         Point[] points = {
                 point(1, 2, 3)
@@ -122,15 +122,15 @@ class DivideAndConquerTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> algorithm.solve(points, counter),
-                "Lỗi: Thuật toán phải yêu cầu ít nhất hai điểm"
+                "Loi: Thuat toan phai yeu cau it nhat hai diem"
         );
     }
 
     @Test
-    @DisplayName("05. Kiểm tra phần tử null trong mảng")
+    @DisplayName("05. Kiem tra phan tu null trong mang")
     void testNullElement() {
 
-        // Mảng tồn tại nhưng có một phần tử không hợp lệ.
+        // Mang ton tai nhung co mot phan tu khong hop le.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -141,7 +141,7 @@ class DivideAndConquerTest {
         assertThrows(
                 NullPointerException.class,
                 () -> algorithm.solve(points, counter),
-                "Lỗi: Thuật toán phải từ chối điểm null"
+                "Loi: Thuat toan phai tu choi diem null"
         );
     }
 
@@ -150,43 +150,43 @@ class DivideAndConquerTest {
     // ==================================================
 
     @Test
-    @DisplayName("06. Kiểm tra đúng hai điểm")
+    @DisplayName("06. Kiem tra dung hai diem")
     void testTwoPoints() {
 
-        // n = 2 nên thuật toán chạy trường hợp cơ sở.
-        // Chỉ có duy nhất một cặp điểm.
+        // n = 2 nen thuat toan chay truong hop co so.
+        // Chi co duy nhat mot cap diem.
         //
         // A(0,0), B(3,4)
-        // d² = 3² + 4² = 25
+        // d^2 = 3² + 4² = 25
 
         Point[] points = {
                 point(1, 0, 0),
                 point(2, 3, 4)
         };
 
-        check(points, 25, "Kiểm tra hai điểm");
+        check(points, 25, "Kiem tra hai diem");
 
-        // Hai điểm chỉ cần tính khoảng cách đúng một lần.
+        // Hai diem chi can tinh khoang cach dung mot lan.
 
         assertEquals(
                 1L,
                 counter.getDistanceEvaluations(),
-                "Lỗi: Hai điểm phải có đúng một lần tính khoảng cách"
+                "Loi: Hai diem phai co dung mot lan tinh khoang cach"
         );
     }
 
     @Test
-    @DisplayName("07. Kiểm tra đúng ba điểm")
+    @DisplayName("07. Kiem tra dung ba diem")
     void testThreePoints() {
 
-        // n = 3 nên vẫn chạy Brute Force.
+        // n = 3 nen van chay Brute Force.
         //
         // A(0,0), B(1,1), C(10,10)
         // AB² = 2
         // AC² = 200
         // BC² = 162
         //
-        // Kết quả mong đợi: 2.
+        // Ket qua mong doi: 2.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -194,14 +194,14 @@ class DivideAndConquerTest {
                 point(3, 10, 10)
         };
 
-        check(points, 2, "Kiểm tra ba điểm");
+        check(points, 2, "Kiem tra ba diem");
 
-        // Số cặp = 3 * (3 - 1) / 2 = 3.
+        // So cap = 3 * (3 - 1) / 2 = 3.
 
         assertEquals(
                 3L,
                 counter.getDistanceEvaluations(),
-                "Lỗi: Ba điểm phải có đúng ba lần tính khoảng cách"
+                "Loi: Ba diem phai co dung ba lan tinh khoang cach"
         );
     }
 
@@ -210,16 +210,16 @@ class DivideAndConquerTest {
     // ==================================================
 
     @Test
-    @DisplayName("08. Kiểm tra bốn điểm")
+    @DisplayName("08. Kiem tra bon diem")
     void testFourPoints() {
 
-        // n = 4 là trường hợp đầu tiên phải chia để trị.
+        // n = 4 la truong hop dau tien phai chia de tri.
         //
-        // Nửa trái:  (0,0), (1,0)
-        // Nửa phải: (10,0), (20,0)
+        // Nua trai:  (0,0), (1,0)
+        // Nua phai: (10,0), (20,0)
         //
-        // Mỗi nửa có hai điểm.
-        // Khoảng cách nhỏ nhất bình phương bằng 1.
+        // Moi nua co hai diem.
+        // Khoang cach nho nhat binh phuong bang 1.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -228,16 +228,16 @@ class DivideAndConquerTest {
                 point(4, 20, 0)
         };
 
-        check(points, 1, "Kiểm tra bốn điểm");
+        check(points, 1, "Kiem tra bon diem");
     }
 
     @Test
-    @DisplayName("09. Kiểm tra số lượng điểm chẵn")
+    @DisplayName("09. Kiem tra so luong diem chan")
     void testEvenNumberOfPoints() {
 
         // n = 8, mid = 4.
-        // leftX và rightX đều có bốn phần tử.
-        // Kiểm tra kích thước leftY và rightY tương ứng.
+        // leftX va rightX deu co bon phan tu.
+        // Kiem tra kich thuoc leftY va rightY tuong ung.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -250,20 +250,20 @@ class DivideAndConquerTest {
                 point(8, 60, 0)
         };
 
-        check(points, 1, "Kiểm tra số điểm chẵn");
+        check(points, 1, "Kiem tra so diem chan");
     }
 
     @Test
-    @DisplayName("10. Kiểm tra số lượng điểm lẻ")
+    @DisplayName("10. Kiem tra so luong diem le")
     void testOddNumberOfPoints() {
 
         // n = 7, mid = 3.
         //
-        // leftX có 3 phần tử.
-        // rightX có 4 phần tử.
+        // leftX co 3 phan tu.
+        // rightX co 4 phan tu.
         //
-        // Kiểm tra thuật toán không làm mất điểm,
-        // không tạo mảng sai kích thước.
+        // Kiem tra thuat toan khong lam mat diem,
+        // khong tao mang sai kich thuoc.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -275,17 +275,17 @@ class DivideAndConquerTest {
                 point(7, 50, 0)
         };
 
-        check(points, 1, "Kiểm tra số điểm lẻ");
+        check(points, 1, "Kiem tra so diem le");
     }
 
     @Test
-    @DisplayName("11. Cặp gần nhất nằm bên trái")
+    @DisplayName("11. Cap gan nhat nam ben trai")
     void testClosestPairOnLeft() {
 
-        // Nửa trái có khoảng cách nhỏ nhất bằng 1.
-        // Nửa phải có khoảng cách nhỏ nhất bằng 100.
+        // Nua trai co khoang cach nho nhat bang 1.
+        // Nua phai co khoang cach nho nhat bang 100.
         //
-        // Kiểm tra thuật toán chọn kết quả left.
+        // Kiem tra thuat toan chon ket qua left.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -296,17 +296,17 @@ class DivideAndConquerTest {
                 point(6, 40, 0)
         };
 
-        check(points, 1, "Cặp gần nhất bên trái");
+        check(points, 1, "Cap gan nhat ben trai");
     }
 
     @Test
-    @DisplayName("12. Cặp gần nhất nằm bên phải")
+    @DisplayName("12. Cap gan nhat nam ben phai")
     void testClosestPairOnRight() {
 
-        // Nửa trái có khoảng cách nhỏ nhất bằng 100.
-        // Nửa phải có khoảng cách nhỏ nhất bằng 1.
+        // Nua trai co khoang cach nho nhat bang 100.
+        // Nua phai co khoang cach nho nhat bang 1.
         //
-        // Kiểm tra thuật toán chọn kết quả right.
+        // Kiem tra thuat toan chon ket qua right.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -317,24 +317,24 @@ class DivideAndConquerTest {
                 point(6, 41, 0)
         };
 
-        check(points, 1, "Cặp gần nhất bên phải");
+        check(points, 1, "Cap gan nhat ben phai");
     }
 
     @Test
-    @DisplayName("13. Cặp gần nhất nằm giữa hai nửa")
+    @DisplayName("13. Cap gan nhat nam giua hai nua")
     void testClosestPairInStrip() {
 
-        // Nửa trái:
+        // Nua trai:
         // A(0,0), B(10,0), C(20,0)
         //
-        // Nửa phải:
+        // Nua phai:
         // D(21,0), E(40,0), F(50,0)
         //
-        // Khoảng cách nhỏ nhất của mỗi nửa là 10.
-        // Nhưng C và D chỉ cách nhau 1.
+        // Khoang cach nho nhat cua moi nua la 10.
+        // Nhung C va D chi cach nhau 1.
         //
-        // Nếu không xử lý Strip, thuật toán sẽ trả về 100.
-        // Kết quả đúng phải là 1.
+        // Neu khong xu ly Strip, thuat toan se tra ve 100.
+        // Ket qua dung phai la 1.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -345,7 +345,7 @@ class DivideAndConquerTest {
                 point(6, 50, 0)
         };
 
-        check(points, 1, "Kiểm tra cặp điểm trong Strip");
+        check(points, 1, "Kiem tra cap diem trong Strip");
     }
 
     // ==================================================
@@ -353,14 +353,14 @@ class DivideAndConquerTest {
     // ==================================================
 
     @Test
-    @DisplayName("14. Hai điểm trùng tọa độ")
+    @DisplayName("14. Hai diem trung toa do")
     void testDuplicateCoordinates() {
 
-        // Hai điểm có ID khác nhau nhưng cùng tọa độ.
-        // Khoảng cách giữa chúng bằng 0.
+        // Hai diem co ID khac nhau nhung cung toa do.
+        // Khoang cach giua chung bang 0.
         //
-        // Kiểm tra trường hợp hai điểm trùng tọa độ
-        // nằm ở hai nửa khác nhau.
+        // Kiem tra truong hop hai diem trung toa do
+        // nam o hai nua khac nhau.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -369,16 +369,16 @@ class DivideAndConquerTest {
                 point(4, 10, 10)
         };
 
-        check(points, 0, "Kiểm tra hai điểm trùng tọa độ");
+        check(points, 0, "Kiem tra hai diem trung toa do");
     }
 
     @Test
-    @DisplayName("15. Tất cả điểm trùng tọa độ")
+    @DisplayName("15. Tat ca diem trung toa do")
     void testAllPointsIdentical() {
 
-        // Tất cả điểm đều có tọa độ (5,5).
-        // ID vẫn phải khác nhau.
-        // Mọi cặp điểm đều có khoảng cách bằng 0.
+        // Tat ca diem deu co toa do (5,5).
+        // ID van phai khac nhau.
+        // Moi cap diem deu co khoang cach bang 0.
 
         Point[] points = {
                 point(1, 5, 5),
@@ -389,19 +389,19 @@ class DivideAndConquerTest {
                 point(6, 5, 5)
         };
 
-        check(points, 0, "Tất cả điểm trùng tọa độ");
+        check(points, 0, "Tat ca diem trung toa do");
     }
 
     @Test
-    @DisplayName("16. Tất cả điểm có cùng tọa độ X")
+    @DisplayName("16. Tat ca diem co cung toa do X")
     void testSameX() {
 
-        // Tất cả điểm nằm trên cùng đường thẳng đứng.
+        // Tat ca diem nam tren cung duong thang dung.
         //
-        // Không thể phân chia chính xác chỉ bằng điều kiện X.
-        // Thuật toán phải sử dụng ID để chia leftY và rightY.
+        // Khong the phan chia chinh xac chi bang dieu kien X.
+        // Thuat toan phai su dung ID de chia leftY va rightY.
         //
-        // Hai điểm (5,10) và (5,11) gần nhất.
+        // Hai diem (5,10) va (5,11) gan nhat.
 
         Point[] points = {
                 point(1, 5, 0),
@@ -412,17 +412,17 @@ class DivideAndConquerTest {
                 point(6, 5, 40)
         };
 
-        check(points, 1, "Kiểm tra tất cả điểm cùng X");
+        check(points, 1, "Kiem tra tat ca diem cung X");
     }
 
     @Test
-    @DisplayName("17. Tất cả điểm có cùng tọa độ Y")
+    @DisplayName("17. Tat ca diem co cung toa do Y")
     void testSameY() {
 
-        // Tất cả điểm nằm trên đường thẳng ngang.
-        // dy = 0 khi kiểm tra các điểm trong Strip.
+        // Tat ca diem nam tren duong thang ngang.
+        // dy = 0 khi kiem tra cac diem trong Strip.
         //
-        // Hai điểm (10,5) và (11,5) gần nhất.
+        // Hai diem (10,5) va (11,5) gan nhat.
 
         Point[] points = {
                 point(1, 0, 5),
@@ -433,17 +433,17 @@ class DivideAndConquerTest {
                 point(6, 40, 5)
         };
 
-        check(points, 1, "Kiểm tra tất cả điểm cùng Y");
+        check(points, 1, "Kiem tra tat ca diem cung Y");
     }
 
     @Test
-    @DisplayName("18. Kiểm tra tọa độ âm")
+    @DisplayName("18. Kiem tra toa do am")
     void testNegativeCoordinates() {
 
-        // Tọa độ âm vẫn phải tính khoảng cách chính xác.
+        // Toa do am van phai tinh khoang cach chinh xac.
         //
         // A(-5,-5), B(-4,-4)
-        // d² = 1² + 1² = 2
+        // d^2 = 1² + 1² = 2
 
         Point[] points = {
                 point(1, -5, -5),
@@ -452,22 +452,22 @@ class DivideAndConquerTest {
                 point(4, 20, 20)
         };
 
-        check(points, 2, "Kiểm tra tọa độ âm");
+        check(points, 2, "Kiem tra toa do am");
     }
 
     @Test
-    @DisplayName("19. Kiểm tra tọa độ lớn")
+    @DisplayName("19. Kiem tra toa do lon")
     void testLargeCoordinates() {
 
-        // Khoảng cách bình phương vượt giới hạn int.
+        // Khoang cach binh phuong vuot gioi han int.
         //
         // dx = 200000
         // dy = 200000
         //
-        // d² = 40000000000 + 40000000000
+        // d^2 = 40000000000 + 40000000000
         //    = 80000000000
         //
-        // Kết quả phải được lưu bằng long.
+        // Ket qua phai duoc luu bang long.
 
         Point[] points = {
                 point(1, -100000, -100000),
@@ -477,19 +477,19 @@ class DivideAndConquerTest {
         check(
                 points,
                 80_000_000_000L,
-                "Kiểm tra tọa độ lớn và kiểu long"
+                "Kiem tra toa do lon va kieu long"
         );
     }
 
     @Test
-    @DisplayName("20. Nhiều cặp có cùng khoảng cách nhỏ nhất")
+    @DisplayName("20. Nhieu cap co cung khoang cach nho nhat")
     void testMultipleOptimalPairs() {
 
-        // Bốn điểm tạo thành hình vuông.
-        // Bốn cạnh đều có độ dài bằng 1.
+        // Bon diem tao thanh hinh vuong.
+        // Bon canh deu co do dai bang 1.
         //
-        // Thuật toán được phép trả về bất kỳ cặp tối ưu nào.
-        // Không bắt buộc phải trả về một cặp cụ thể.
+        // Thuat toan duoc phep tra ve bat ky cap toi uu nao.
+        // Khong bat buoc phai tra ve mot cap cu the.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -498,7 +498,7 @@ class DivideAndConquerTest {
                 point(4, 1, 1)
         };
 
-        check(points, 1, "Kiểm tra nhiều cặp tối ưu");
+        check(points, 1, "Kiem tra nhieu cap toi uu");
     }
 
     // ==================================================
@@ -506,11 +506,11 @@ class DivideAndConquerTest {
     // ==================================================
 
     @Test
-    @DisplayName("21. Dữ liệu đã được sắp xếp")
+    @DisplayName("21. Du lieu da duoc sap xep")
     void testSortedInput() {
 
-        // Dữ liệu đã tăng dần theo X và Y.
-        // Thuật toán vẫn phải trả về kết quả đúng.
+        // Du lieu da tang dan theo X va Y.
+        // Thuat toan van phai tra ve ket qua dung.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -520,15 +520,15 @@ class DivideAndConquerTest {
                 point(5, 30, 30)
         };
 
-        check(points, 2, "Kiểm tra dữ liệu đã sắp xếp");
+        check(points, 2, "Kiem tra du lieu da sap xep");
     }
 
     @Test
-    @DisplayName("22. Dữ liệu có thứ tự đảo ngược")
+    @DisplayName("22. Du lieu co thu tu dao nguoc")
     void testReverseInput() {
 
-        // Dữ liệu được sắp xếp giảm dần.
-        // Hàm solve phải sắp xếp lại chính xác.
+        // Du lieu duoc sap xep giam dan.
+        // Ham solve phai sap xep lai chinh xac.
 
         Point[] points = {
                 point(5, 30, 30),
@@ -538,16 +538,16 @@ class DivideAndConquerTest {
                 point(1, 0, 0)
         };
 
-        check(points, 2, "Kiểm tra dữ liệu đảo ngược");
+        check(points, 2, "Kiem tra du lieu dao nguoc");
     }
 
     @Test
-    @DisplayName("23. Không làm thay đổi mảng ban đầu")
+    @DisplayName("23. Khong lam thay doi mang ban dau")
     void testOriginalArrayUnchanged() {
 
-        // solve() sử dụng points.clone().
-        // Do đó, thứ tự của mảng gốc phải được giữ nguyên
-        // sau khi thuật toán sắp xếp px và py.
+        // solve() su dung points.clone().
+        // Do do, thu tu cua mang goc phai duoc giu nguyen
+        // sau khi thuat toan sap xep px va py.
 
         Point[] points = {
                 point(1, 30, 10),
@@ -558,12 +558,12 @@ class DivideAndConquerTest {
 
         Point[] original = points.clone();
 
-        check(points, 2, "Kiểm tra mảng ban đầu");
+        check(points, 2, "Kiem tra mang ban dau");
 
         assertArrayEquals(
                 original,
                 points,
-                "Lỗi: Thuật toán đã làm thay đổi mảng đầu vào"
+                "Loi: Thuat toan da lam thay doi mang dau vao"
         );
     }
 
@@ -572,12 +572,12 @@ class DivideAndConquerTest {
     // ==================================================
 
     @Test
-    @DisplayName("24. Kiểm tra OperationCounter")
+    @DisplayName("24. Kiem tra OperationCounter")
     void testOperationCounter() {
 
-        // Kiểm tra thuật toán thực sự cập nhật:
-        // 1. Số lần so sánh khi sắp xếp.
-        // 2. Số lần tính khoảng cách.
+        // Kiem tra thuat toan thuc su cap nhat:
+        // 1. So lan so sanh khi sap xep.
+        // 2. So lan tinh khoang cach.
 
         Point[] points = {
                 point(1, 30, 30),
@@ -587,16 +587,16 @@ class DivideAndConquerTest {
                 point(5, 10, 10)
         };
 
-        check(points, 2, "Kiểm tra bộ đếm phép toán");
+        check(points, 2, "Kiem tra bo dem phep toan");
 
         assertTrue(
                 counter.getSortComparisons() > 0,
-                "Lỗi: Không ghi nhận số lần so sánh khi sắp xếp"
+                "Loi: Khong ghi nhan so lan so sanh khi sap xep"
         );
 
         assertTrue(
                 counter.getDistanceEvaluations() > 0,
-                "Lỗi: Không ghi nhận số lần tính khoảng cách"
+                "Loi: Khong ghi nhan so lan tinh khoang cach"
         );
     }
     // ==================================================
@@ -604,15 +604,15 @@ class DivideAndConquerTest {
     // ==================================================
 
     @Test
-    @DisplayName("26. Kiểm tra với 100.000 điểm")
+    @DisplayName("26. Kiem tra voi 100.000 diem")
     void testLargeDataset() {
 
-        // Tạo 100.000 điểm trên đường thẳng ngang.
-        // Hai điểm liên tiếp cách nhau đúng 10 đơn vị.
+        // Tao 100.000 diem tren duong thang ngang.
+        // Hai diem lien tiep cach nhau dung 10 don vi.
         //
-        // Khoảng cách nhỏ nhất bình phương = 100.
+        // Khoang cach nho nhat binh phuong = 100.
         //
-        // Xáo trộn dữ liệu để kiểm tra cả bước sắp xếp.
+        // Xao tron du lieu de kiem tra ca buoc sap xep.
 
         int n = 100_000;
 
@@ -629,33 +629,33 @@ class DivideAndConquerTest {
 
         long start = System.nanoTime();
 
-        check(points, 100, "Kiểm tra 100.000 điểm");
+        check(points, 100, "Kiem tra 100.000 diem");
 
         long end = System.nanoTime();
 
         double milliseconds =
                 (end - start) / 1_000_000.0;
 
-        System.out.println("\n===== KẾT QUẢ DỮ LIỆU LỚN =====");
+        System.out.println("\n===== KET QUA DU LIEU LON =====");
 
-        System.out.println("Số điểm: " + n);
+        System.out.println("So diem: " + n);
 
         System.out.printf(
-                "Thời gian thực thi: %.3f ms%n",
+                "Thoi gian thuc thi: %.3f ms%n",
                 milliseconds
         );
 
         System.out.println(
-                "Số lần tính khoảng cách: "
+                "So lan tinh khoang cach: "
                         + counter.getDistanceEvaluations()
         );
 
         System.out.println(
-                "Số lần so sánh khi sắp xếp: "
+                "So lan so sanh khi sap xep: "
                         + counter.getSortComparisons()
         );
 
-        System.out.println("Kết quả: Thành công");
+        System.out.println("Ket qua: Thanh cong");
     }
 
     // ==================================================
@@ -663,20 +663,20 @@ class DivideAndConquerTest {
     // ==================================================
 
     @Test
-    @DisplayName("27. Phát hiện lỗi khi ID bị trùng")
+    @DisplayName("27. Phat hien loi khi ID bi trung")
     void testDuplicateIds() {
 
-        // Thuật toán dùng HashSet<Integer> để xác định
-        // điểm thuộc nửa trái hay nửa phải.
+        // Thuat toan dung HashSet<Integer> de xac dinh
+        // diem thuoc nua trai hay nua phai.
         //
-        // Nếu hai điểm ở hai nửa có cùng ID,
-        // thuật toán có thể đưa cả hai vào leftY.
+        // Neu hai diem o hai nua co cung ID,
+        // thuat toan co the dua ca hai vao leftY.
         //
-        // Với phiên bản sử dụng mảng cố định,
-        // điều này có thể gây ArrayIndexOutOfBoundsException.
+        // Voi phien ban su dung mang co dinh,
+        // dieu nay co the gay ArrayIndexOutOfBoundsException.
         //
-        // Test yêu cầu thuật toán từ chối dữ liệu
-        // bằng IllegalArgumentException thay vì lỗi mảng.
+        // Test yeu cau thuat toan tu choi du lieu
+        // bang IllegalArgumentException thay vi loi mang.
 
         Point[] points = {
                 point(1, 0, 0),
@@ -688,26 +688,26 @@ class DivideAndConquerTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> algorithm.solve(points, counter),
-                "Lỗi: ID trùng phải được phát hiện khi validate"
+                "Loi: ID trung phai duoc phat hien khi validate"
         );
     }
 
     @Test
-    @DisplayName("28. Phát hiện tràn số khi tọa độ cực lớn")
+    @DisplayName("28. Phat hien tran so khi toa do cuc lon")
     void testDistanceOverflow() {
 
-        // int có phạm vi:
-        // -2147483648 đến 2147483647.
+        // int co pham vi:
+        // -2147483648 den 2147483647.
         //
-        // Hiệu giữa hai giá trị cực trị là 4294967295.
+        // Hieu giua hai gia tri cuc tri la 4294967295.
         //
-        // Bình phương hiệu này vượt Long.MAX_VALUE.
+        // Binh phuong hieu nay vuot Long.MAX_VALUE.
         //
-        // Nếu thuật toán không kiểm tra tràn số,
-        // kết quả khoảng cách có thể bị âm.
+        // Neu thuat toan khong kiem tra tran so,
+        // ket qua khoang cach co the bi am.
         //
-        // Test yêu cầu thuật toán phát hiện và từ chối
-        // phép tính không thể biểu diễn bằng long.
+        // Test yeu cau thuat toan phat hien va tu choi
+        // phep tinh khong the bieu dien bang long.
 
         Point[] points = {
                 point(1, Integer.MIN_VALUE, 0),
@@ -717,7 +717,7 @@ class DivideAndConquerTest {
         assertThrows(
                 ArithmeticException.class,
                 () -> algorithm.solve(points, counter),
-                "Lỗi: Thuật toán chưa phát hiện tràn số long"
+                "Loi: Thuat toan chua phat hien tran so long"
         );
     }
 }
