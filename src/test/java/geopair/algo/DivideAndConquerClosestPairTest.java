@@ -1,5 +1,7 @@
 package geopair.algo;
 
+import geopair.bench.DataGenerator;
+import geopair.bench.DataType;
 import geopair.metrics.OperationCounter;
 import geopair.model.PairResult;
 import geopair.model.Point;
@@ -12,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class DivideAndConquerClosestPairTest {
 
-    private final DivideAndConquerClosestPair algorithm = new DivideAndConquerClosestPair();
+    private final ClosestPairAlgorithm algorithm = new DivideAndConquerClosestPair();
 
     @Test
     void shouldHandleExactlyTwoPoints() {
@@ -108,19 +110,30 @@ class DivideAndConquerClosestPairTest {
         // nên chỉ so sánh khoảng cách.
         int[] sizes = {2, 3, 10, 50, 200};
         for (int n : sizes) {
-            for (long seed = 1; seed <= 5; seed++) {
-                compareWithBruteForce(n, seed);
+            for (int seed : DataGenerator.SEEDS) {
+                compareWithBruteForce(randomPoints(n, seed), "local, n=" + n + ", seed=" + seed);
             }
         }
     }
 
-    private void compareWithBruteForce(int n, long seed) {
-        Point[] points = randomPoints(n, seed);
-        BruteForceClosestPair bruteForce = new BruteForceClosestPair();
+    @Test
+    void shouldMatchBruteForceForEachDataType() {
+        int[] sizes = {4, 5, 9, 32, 101};
+        for (DataType type : DataType.values()) {
+            for (int n : sizes) {
+                for (int seed : DataGenerator.SEEDS) {
+                    compareWithBruteForce(DataGenerator.generate(type, n, seed),
+                            type.label() + ", n=" + n + ", seed=" + seed);
+                }
+            }
+        }
+    }
+
+    private void compareWithBruteForce(Point[] points, String testCase) {
+        ClosestPairAlgorithm bruteForce = new BruteForceClosestPair();
         PairResult expected = bruteForce.solve(points, new OperationCounter());
         PairResult actual = algorithm.solve(points, new OperationCounter());
 
-        String testCase = "n=" + n + ", seed=" + seed;
         assertEquals(expected.squaredDistance(), actual.squaredDistance(), testCase);
         long d2 = Distance.squared(actual.first(), actual.second());
         assertEquals(actual.squaredDistance(), d2, testCase);

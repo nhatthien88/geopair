@@ -82,6 +82,7 @@ public final class DivideAndConquerClosestPair implements ClosestPairAlgorithm {
         return scanStrip(strip, size, best, counter);
     }
 
+    // Chỉ xét đoạn [lo, hi) để không phải sao chép mảng con.
     private PairResult bruteForce(Point[] px, int lo, int hi, OperationCounter counter) {
         PairResult best = null;
         for (int i = lo; i < hi - 1; i++) {
