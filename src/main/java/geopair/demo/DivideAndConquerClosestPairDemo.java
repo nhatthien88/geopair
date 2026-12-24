@@ -42,9 +42,9 @@ public final class DivideAndConquerClosestPairDemo {
 
         int a = result.first().id();
         int b = result.second().id();
-        System.out.printf("%nCặp gần nhất: P%d và P%d%n", Math.min(a, b), Math.max(a, b));
-        System.out.println("Bình phương khoảng cách d²: " + result.squaredDistance());
-        System.out.println("Số lần tính khoảng cách: " + counter.getDistanceEvaluations());
-        System.out.println("Số lần so sánh khi sắp xếp: " + counter.getSortComparisons());
+        System.out.printf("%nCap gan nhat: P%d và P%d%n", Math.min(a, b), Math.max(a, b));
+        System.out.println("BBinh phuong khoang cach d²: " + result.squaredDistance());
+        System.out.println("So lan tinh khoang cach: " + counter.getDistanceEvaluations());
+        System.out.println("So lan so sanh khi sap xep: " + counter.getSortComparisons());
     }
 }

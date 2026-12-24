@@ -37,13 +37,13 @@ public final class BruteForceDemo {
                 "%nCặp gần nhất: P%d và P%d%n",
                 result.first().id(), result.second().id()
         );
-        System.out.println("Bình phương khoảng cách: " + result.squaredDistance());
+        System.out.println("Binh phuong khoang cach: " + result.squaredDistance());
         System.out.printf(
-                Locale.ROOT, "Khoảng cách: %.6f%n",
+                Locale.ROOT, "Khoang cach: %.6f%n",
                 Math.sqrt(result.squaredDistance())
         );
-        System.out.println("Số lần tính khoảng cách: " + counter.getDistanceEvaluations());
-        System.out.println("Số lần so sánh khi sắp xếp: " + counter.getSortComparisons());
-        System.out.println("Số cặp theo n(n - 1) / 2: " + (long) points.length * (points.length - 1) / 2);
+        System.out.println("So lan tinh khoang cach: " + counter.getDistanceEvaluations());
+        System.out.println("Sa lan so sanh khi sap xep: " + counter.getSortComparisons());
+        System.out.println("So cap theo n(n - 1) / 2: " + (long) points.length * (points.length - 1) / 2);
     }
 }
