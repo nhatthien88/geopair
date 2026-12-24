@@ -3,23 +3,16 @@ package geopair.algo;
 import geopair.metrics.OperationCounter;
 import geopair.model.PairResult;
 import geopair.model.Point;
+import geopair.util.ClosestPairInput;
 import geopair.util.Distance;
 
 import java.util.Arrays;
-import java.util.Objects;
 
-public class DivideAndConquerClosestPair implements ClosestPairAlgorithm {
+public final class DivideAndConquerClosestPair implements ClosestPairAlgorithm {
 
     @Override
     public PairResult solve(Point[] points, OperationCounter counter) {
-        Objects.requireNonNull(points, "Points must not be null");
-        Objects.requireNonNull(counter, "Counter must not be null");
-        if (points.length < 2) {
-            throw new IllegalArgumentException("At least two points are required");
-        }
-        for (Point point : points) {
-            Objects.requireNonNull(point, "Points must not be null");
-        }
+        ClosestPairInput.validate(points, counter);
 
         // Sắp xếp bản sao để không làm thay đổi thứ tự mảng ban đầu.
         Point[] px = points.clone();
@@ -81,6 +74,7 @@ public class DivideAndConquerClosestPair implements ClosestPairAlgorithm {
         return scanStrip(strip, size, best, counter);
     }
 
+    // Chỉ xét đoạn [lo, hi) để không phải sao chép mảng con.
     private PairResult bruteForce(Point[] px, int lo, int hi, OperationCounter counter) {
         PairResult best = null;
         for (int i = lo; i < hi - 1; i++) {
