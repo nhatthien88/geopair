@@ -18,21 +18,16 @@ class BruteForceClosestPairTest {
         Point b = new Point(1, 3, 4);
         Point c = new Point(2, 4, 4);
         Point d = new Point(3, 20, 20);
-
         Point[] points = {a, b, c, d};
         Point[] original = points.clone();
         OperationCounter counter = new OperationCounter();
-
         PairResult result = algorithm.solve(points, counter);
-
         assertTrue(isPair(result, b, c));
         assertEquals(1L, result.squaredDistance());
-
         assertEquals(6L, counter.getDistanceEvaluations());
         assertEquals(0L, counter.getSortComparisons());
         assertArrayEquals(original, points);
     }
-
     @Test
     void shouldHandleExactlyTwoPoints() {
         Point a = new Point(0, 2, 3);

@@ -28,14 +28,11 @@ class DivideAndConquerClosestPairTest {
         assertEquals(1L, counter.getDistanceEvaluations());
         assertEquals(1L, counter.getSortComparisons());
     }
-
         //	Hai diem trung toa do
     @Test
     void shouldHandleTwoDistinctPointsWithIdenticalCoordinates() {
         Point[] points = {new Point(2, 5, 10), new Point(1, 5, 10)};
-
         PairResult result = algorithm.solve(points, new OperationCounter());
-
         assertEquals(0L, result.squaredDistance());
         assertNotEquals(result.first().id(), result.second().id());
     }

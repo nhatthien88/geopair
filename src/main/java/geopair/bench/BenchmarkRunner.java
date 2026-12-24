@@ -32,7 +32,6 @@ public final class BenchmarkRunner {
         if (args.length > 5 || maxN < DataGenerator.SIZES[0] || bruteLimit < 0 || repeats < 1) {
             throw new IllegalArgumentException("BenchmarkRunner [root] [csv] [maxN>=100] [bruteLimit>=0] [repeats>=1]");
         }
-
         // Kiểm tra đủ tệp trong phạm vi cần đo trước khi tạo CSV.
         int total = checkInputFiles(root, maxN);
         int completed = 0;
